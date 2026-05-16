@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manejo Arizona — Examen de Práctica</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f0e8;
+    --surface: #fffef9;
+    --card: #ffffff;
+    --border: #e0d8cc;
+    --red: #c0392b;
+    --red-light: #f9ebe9;
+    --green: #1a7a4a;
+    --green-light: #e8f5ee;
+    --gold: #c9820a;
+    --gold-light: #fef5e4;
+    --blue: #1a4a7a;
+    --blue-light: #e8f0f8;
+    --text: #1a1410;
+    --text2: #4a3f35;
+    --muted: #9a8e84;
+    --wrong: #c0392b;
+    --correct: #1a7a4a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: 'Outfit', sans-serif; min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 0% 0%, rgba(192,57,43,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 100% 100%, rgba(26,74,122,0.06) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%239a8e84' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 20px 80px; }
+
+  /* HEADER */
+  header { padding: 32px 0 28px; display: flex; align-items: flex-start; justify-content: space-between; border-bottom: 2px solid var(--text); margin-bottom: 36px; gap: 16px; }
+  .header-left { display: flex; align-items: center; gap: 18px; }
+  .flag { font-size: 32px; line-height: 1; }
+  .header-title h1 { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 700; color: var(--text); line-height: 1.1; letter-spacing: -0.5px; }
+  .header-title .subtitle { font-size: 13px; color: var(--muted); margin-top: 3px; font-weight: 300; }
+  .score-pill { background: var(--text); color: var(--bg); padding: 6px 16px; border-radius: 20px; font-family: 'Fraunces', serif; font-size: 20px; font-weight: 700; display: none; }
+
+  /* PROGRESS */
+  .progress-wrap { height: 4px; background: var(--border); border-radius: 2px; margin-bottom: 32px; }
+  .progress-fill { height: 100%; background: var(--red); border-radius: 2px; transition: width 0.5s ease; width: 0%; }
+
+  /* NAV TABS */
+  .nav-tabs { display: flex; gap: 0; border-bottom: 2px solid var(--border); margin-bottom: 32px; overflow-x: auto; }
+  .nav-tab { padding: 10px 18px; font-size: 14px; font-weight: 500; cursor: pointer; background: none; border: none; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -2px; font-family: 'Outfit', sans-serif; transition: all 0.2s; white-space: nowrap; }
+  .nav-tab.active { color: var(--red); border-bottom-color: var(--red); font-weight: 600; }
+  .nav-tab:hover:not(.active) { color: var(--text); }
+
+  /* SECTION LABELS */
+  .section-label { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
+
+  /* TOPIC GRID */
+  .topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 28px; }
+  .topic-btn { background: var(--card); border: 1.5px solid var(--border); border-radius: 10px; padding: 12px 14px; cursor: pointer; font-family: 'Outfit', sans-serif; font-size: 13px; color: var(--text2); transition: all 0.2s; text-align: left; font-weight: 400; }
+  .topic-btn:hover { border-color: var(--red); color: var(--text); background: var(--red-light); }
+  .topic-btn.active { background: var(--red); border-color: var(--red); color: white; font-weight: 600; }
+  .topic-btn .t-icon { display: block; font-size: 20px; margin-bottom: 5px; }
+  .topic-btn .t-es { display: block; font-weight: 500; font-size: 13px; }
+  .topic-btn .t-en { display: block; font-size: 11px; opacity: 0.7; margin-top: 1px; }
+
+  /* MODE BUTTONS */
+  .mode-row { display: flex; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
+  .mode-btn { flex: 1; min-width: 90px; background: var(--card); border: 1.5px solid var(--border); border-radius: 10px; padding: 11px 14px; cursor: pointer; font-family: 'Outfit', sans-serif; font-size: 13px; color: var(--text2); transition: all 0.2s; text-align: center; font-weight: 400; }
+  .mode-btn.active { background: var(--blue); border-color: var(--blue); color: white; font-weight: 600; }
+  .bank-info { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+
+  /* QUESTION LANG TOGGLE */
+  .q-lang-toggle { display: inline-flex; gap: 0; border: 1.5px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 20px; }
+  .q-lang-btn { padding: 6px 16px; font-size: 11px; font-weight: 600; font-family: 'Outfit', sans-serif; cursor: pointer; background: transparent; border: none; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; transition: all 0.2s; }
+  .q-lang-btn.active { background: var(--text); color: var(--bg); }
+
+  /* START BUTTON */
+  .start-btn { width: 100%; background: var(--red); color: white; border: none; border-radius: 12px; padding: 18px; font-family: 'Fraunces', serif; font-size: 20px; font-weight: 700; cursor: pointer; transition: all 0.2s; margin-bottom: 12px; }
+  .start-btn:hover { background: #a93226; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(192,57,43,0.25); }
+  .start-btn .start-sub { display: block; font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 400; opacity: 0.8; margin-top: 2px; }
+
+  /* QUESTION CARD */
+  .question-card { background: var(--card); border: 1.5px solid var(--border); border-radius: 16px; padding: 28px 28px 24px; margin-bottom: 16px; animation: slideUp 0.3s ease; box-shadow: 0 2px 12px rgba(0,0,0,0.04); }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  .q-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+  .q-tag { background: var(--red-light); color: var(--red); font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .q-num { color: var(--muted); font-size: 12px; }
+  .q-diff { margin-left: auto; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
+  .q-diff.easy { background: var(--green-light); color: var(--green); }
+  .q-diff.medium { background: var(--gold-light); color: var(--gold); }
+  .q-diff.hard { background: var(--red-light); color: var(--red); }
+  .question-text { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600; line-height: 1.45; color: var(--text); margin-bottom: 22px; }
+
+  /* OPTIONS */
+  .options-list { display: flex; flex-direction: column; gap: 10px; }
+  .option-btn { background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; cursor: pointer; font-family: 'Outfit', sans-serif; text-align: left; transition: all 0.18s; overflow: hidden; }
+  .option-inner { padding: 14px 16px; display: flex; align-items: center; gap: 12px; }
+  .option-letter { width: 28px; height: 28px; border-radius: 50%; background: var(--border); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; color: var(--text2); transition: all 0.18s; }
+  .option-text { flex: 1; font-size: 14px; color: var(--text); font-weight: 500; line-height: 1.4; }
+  .option-btn:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-light); }
+  .option-btn:hover:not(:disabled) .option-letter { background: var(--blue); color: white; }
+  .option-btn.correct { border-color: var(--green); background: var(--green-light); }
+  .option-btn.correct .option-letter { background: var(--green); color: white; }
+  .option-btn.wrong { border-color: var(--wrong); background: var(--red-light); }
+  .option-btn.wrong .option-letter { background: var(--wrong); color: white; }
+  .option-btn:disabled { cursor: default; }
+
+  /* TRUE/FALSE */
+  .tf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tf-btn { background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; padding: 20px 16px; cursor: pointer; font-family: 'Fraunces', serif; font-size: 22px; font-weight: 700; color: var(--text2); transition: all 0.18s; text-align: center; }
+  .tf-btn:hover:not(:disabled) { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
+  .tf-btn.correct { border-color: var(--green); background: var(--green-light); color: var(--green); }
+  .tf-btn.wrong { border-color: var(--wrong); background: var(--red-light); color: var(--wrong); }
+  .tf-btn:disabled { cursor: default; }
+
+  /* EXPLANATION */
+  .explanation { margin-top: 18px; padding: 16px 18px; background: var(--gold-light); border-left: 4px solid var(--gold); border-radius: 0 10px 10px 0; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .exp-result { font-family: 'Fraunces', serif; font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+  .exp-result.correct-r { color: var(--green); }
+  .exp-result.wrong-r { color: var(--wrong); }
+  .exp-text { font-size: 14px; color: var(--text2); line-height: 1.6; }
+
+  /* NEXT BTN */
+  .next-btn { width: 100%; background: transparent; border: 1.5px solid var(--text); border-radius: 10px; padding: 14px; font-family: 'Fraunces', serif; font-size: 17px; font-weight: 700; color: var(--text); cursor: pointer; transition: all 0.2s; margin-top: 14px; }
+  .next-btn:hover { background: var(--text); color: var(--bg); }
+
+  /* RESULTS */
+  .results-card { background: var(--card); border: 1.5px solid var(--border); border-radius: 16px; padding: 40px 28px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+  .results-grade { font-family: 'Fraunces', serif; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+  .results-grade.pass { color: var(--green); }
+  .results-grade.ok { color: var(--gold); }
+  .results-grade.fail { color: var(--wrong); }
+  .results-pct { font-family: 'Fraunces', serif; font-size: 80px; font-weight: 700; line-height: 1; color: var(--text); }
+  .results-sub { color: var(--muted); font-size: 13px; margin: 10px 0 28px; }
+  .results-stats { display: flex; gap: 12px; justify-content: center; margin-bottom: 28px; flex-wrap: wrap; }
+  .stat-box { background: var(--bg); border: 1.5px solid var(--border); border-radius: 12px; padding: 16px 24px; min-width: 90px; }
+  .stat-val { font-family: 'Fraunces', serif; font-size: 30px; font-weight: 700; color: var(--text); }
+  .stat-key { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+  .results-msg { color: var(--text2); font-size: 14px; line-height: 1.7; margin-bottom: 28px; }
+  .results-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .r-btn { padding: 13px 24px; border-radius: 10px; font-family: 'Fraunces', serif; font-size: 16px; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+  .r-btn-primary { background: var(--red); color: white; border: none; }
+  .r-btn-primary:hover { background: #a93226; }
+  .r-btn-secondary { background: transparent; border: 1.5px solid var(--text); color: var(--text); }
+  .r-btn-secondary:hover { background: var(--text); color: var(--bg); }
+
+  /* GLOSSARY */
+  .glossary-intro { background: var(--card); border: 1.5px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; font-size: 14px; color: var(--text2); line-height: 1.6; }
+  .glossary-search { width: 100%; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: 10px; font-family: 'Outfit', sans-serif; font-size: 14px; background: var(--card); color: var(--text); margin-bottom: 20px; outline: none; transition: border-color 0.2s; }
+  .glossary-search:focus { border-color: var(--blue); }
+  .glossary-grid { display: flex; flex-direction: column; gap: 6px; }
+  .glos-item { background: var(--card); border: 1.5px solid var(--border); border-radius: 10px; padding: 14px 16px; display: flex; align-items: flex-start; gap: 16px; }
+  .glos-es { font-weight: 600; color: var(--red); font-size: 14px; min-width: 180px; }
+  .glos-en { font-size: 14px; color: var(--text2); }
+  .glos-note { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* STUDY PLAN */
+  .plan-intro { background: var(--card); border: 1.5px solid var(--border); border-radius: 12px; padding: 22px; margin-bottom: 24px; }
+  .plan-intro h2 { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .plan-intro .intro-en { font-size: 13px; color: var(--muted); font-style: italic; margin-bottom: 12px; }
+  .plan-intro p { font-size: 14px; color: var(--text2); line-height: 1.6; }
+  .plan-tip { background: var(--gold-light); border: 1.5px solid #e8c66a; border-radius: 10px; padding: 12px 16px; font-size: 13px; color: var(--text2); line-height: 1.5; margin-top: 12px; }
+  .plan-tip strong { color: var(--gold); }
+  .day-card { background: var(--card); border: 1.5px solid var(--border); border-radius: 14px; margin-bottom: 16px; overflow: hidden; transition: box-shadow 0.2s; }
+  .day-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.07); }
+  .day-header { display: flex; align-items: center; gap: 14px; padding: 18px 20px; cursor: pointer; user-select: none; }
+  .day-badge { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Fraunces', serif; font-size: 18px; font-weight: 700; flex-shrink: 0; color: white; }
+  .day-header-text { flex: 1; }
+  .day-title-es { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 700; color: var(--text); }
+  .day-title-en { font-size: 12px; color: var(--muted); font-style: italic; margin-top: 2px; }
+  .day-chevron { font-size: 18px; color: var(--muted); transition: transform 0.3s; }
+  .day-card.open .day-chevron { transform: rotate(180deg); }
+  .day-body { display: none; padding: 0 20px 20px; border-top: 1px solid var(--border); }
+  .day-card.open .day-body { display: block; }
+  .day-goal { padding: 14px 0 16px; border-bottom: 1px dashed var(--border); margin-bottom: 16px; }
+  .day-goal-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+  .day-goal-es { font-size: 14px; color: var(--text); font-weight: 500; line-height: 1.5; }
+  .day-goal-en { font-size: 12px; color: var(--muted); font-style: italic; margin-top: 3px; line-height: 1.4; }
+  .task-list { display: flex; flex-direction: column; gap: 10px; }
+  .task { display: flex; gap: 12px; align-items: flex-start; }
+  .task-check { width: 22px; height: 22px; border: 2px solid var(--border); border-radius: 6px; flex-shrink: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; margin-top: 1px; }
+  .task-check:hover { border-color: var(--green); }
+  .task-check.done { background: var(--green); border-color: var(--green); }
+  .task-check.done::after { content: '✓'; color: white; font-size: 13px; font-weight: 700; }
+  .task-content { flex: 1; }
+  .task-es { font-size: 14px; color: var(--text); font-weight: 500; line-height: 1.45; }
+  .task-en { font-size: 12px; color: var(--muted); font-style: italic; margin-top: 2px; line-height: 1.4; }
+  .task.done-task .task-es { text-decoration: line-through; color: var(--muted); }
+  .time-badge { display: inline-block; background: var(--blue-light); color: var(--blue); font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; margin-top: 5px; }
+  .day-key-terms { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--border); }
+  .key-terms-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
+  .terms-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+  .term-chip { background: var(--red-light); color: var(--red); padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 500; }
+  .term-chip span { color: var(--muted); font-weight: 400; font-style: italic; }
+  .progress-section { background: var(--gold-light); border: 1.5px solid #e8c66a; border-radius: 12px; padding: 18px 20px; margin-bottom: 24px; }
+  .progress-section h3 { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .progress-section p { font-size: 13px; color: var(--text2); line-height: 1.5; }
+  .progress-bar-wrap { height: 8px; background: rgba(0,0,0,0.1); border-radius: 4px; margin: 12px 0 8px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: var(--gold); border-radius: 4px; transition: width 0.4s ease; }
+  .progress-count { font-size: 12px; color: var(--muted); }
+
+  /* GUIDE / LESSON STYLES */
+  .guide-intro { background: var(--card); border: 1.5px solid var(--border); border-radius: 12px; padding: 22px; margin-bottom: 24px; }
+  .guide-intro h2 { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+  .guide-intro .g-sub { font-size: 13px; color: var(--muted); font-style: italic; margin-bottom: 10px; }
+  .guide-intro p { font-size: 14px; color: var(--text2); line-height: 1.6; }
+  .chapter-card { background: var(--card); border: 1.5px solid var(--border); border-radius: 14px; margin-bottom: 14px; overflow: hidden; }
+  .chapter-header { display: flex; align-items: center; gap: 14px; padding: 16px 20px; cursor: pointer; user-select: none; }
+  .chapter-badge { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .chapter-header-text { flex: 1; }
+  .chapter-title-es { font-family: 'Fraunces', serif; font-size: 15px; font-weight: 700; color: var(--text); }
+  .chapter-title-en { font-size: 11px; color: var(--muted); font-style: italic; margin-top: 1px; }
+  .chapter-chevron { font-size: 16px; color: var(--muted); transition: transform 0.3s; }
+  .chapter-card.open .chapter-chevron { transform: rotate(180deg); }
+  .chapter-body { display: none; border-top: 1px solid var(--border); padding: 20px; }
+  .chapter-card.open .chapter-body { display: block; }
+  .lesson-section { margin-bottom: 22px; }
+  .lesson-section:last-child { margin-bottom: 0; }
+  .lesson-h { font-family: 'Fraunces', serif; font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+  .lesson-h-en { font-size: 11px; color: var(--muted); font-style: italic; margin-bottom: 10px; }
+  .lesson-p { font-size: 14px; color: var(--text2); line-height: 1.7; margin-bottom: 8px; }
+  .lesson-p-en { font-size: 12px; color: var(--muted); font-style: italic; line-height: 1.6; margin-bottom: 12px; border-left: 2px solid var(--border); padding-left: 10px; }
+  .rule-table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 13px; }
+  .rule-table th { background: var(--bg); padding: 8px 12px; text-align: left; font-weight: 600; color: var(--text2); border-bottom: 2px solid var(--border); }
+  .rule-table td { padding: 8px 12px; border-bottom: 1px solid var(--border); color: var(--text2); vertical-align: top; }
+  .rule-table td.es-col { font-weight: 500; color: var(--text); }
+  .rule-table td.en-col { font-style: italic; color: var(--muted); font-size: 12px; }
+  .rule-table tr:last-child td { border-bottom: none; }
+  .memory-card { background: var(--blue-light); border: 1.5px solid #aac4e0; border-radius: 10px; padding: 14px 16px; margin: 10px 0 14px; }
+  .memory-card .mem-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--blue); font-weight: 700; margin-bottom: 6px; }
+  .memory-card .mem-es { font-family: 'Fraunces', serif; font-size: 15px; font-weight: 700; color: var(--blue); margin-bottom: 3px; }
+  .memory-card .mem-en { font-size: 12px; color: #5580a0; font-style: italic; }
+  .warn-box { background: var(--red-light); border: 1.5px solid #e0b0ac; border-radius: 10px; padding: 14px 16px; margin: 10px 0 14px; }
+  .warn-box .warn-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--red); font-weight: 700; margin-bottom: 6px; }
+  .warn-box .warn-es { font-size: 14px; color: var(--text); font-weight: 500; line-height: 1.5; margin-bottom: 4px; }
+  .warn-box .warn-en { font-size: 12px; color: var(--muted); font-style: italic; line-height: 1.4; }
+  .tip-box { background: var(--green-light); border: 1.5px solid #8ccba8; border-radius: 10px; padding: 14px 16px; margin: 10px 0 14px; }
+  .tip-box .tip-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--green); font-weight: 700; margin-bottom: 6px; }
+  .tip-box .tip-es { font-size: 14px; color: var(--text); font-weight: 500; line-height: 1.5; margin-bottom: 4px; }
+  .tip-box .tip-en { font-size: 12px; color: var(--muted); font-style: italic; line-height: 1.4; }
+  .practice-link-btn { display: block; width: 100%; background: var(--red); color: white; border: none; border-radius: 10px; padding: 13px; font-family: 'Fraunces', serif; font-size: 15px; font-weight: 700; cursor: pointer; text-align: center; margin-top: 20px; transition: all 0.2s; }
+  .practice-link-btn:hover { background: #a93226; }
+  .sign-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin: 10px 0 14px; }
+  .sign-item { background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; }
+  .sign-shape { font-size: 32px; display: block; margin-bottom: 6px; }
+  .sign-name-es { font-size: 13px; font-weight: 600; color: var(--text); }
+  .sign-name-en { font-size: 11px; color: var(--muted); font-style: italic; }
+  .sign-detail { font-size: 11px; color: var(--text2); margin-top: 4px; line-height: 1.3; }
+
+  @media (max-width: 540px) {
+    header { flex-direction: column; }
+    .glos-item { flex-direction: column; gap: 4px; }
+    .glos-es { min-width: unset; }
+    .day-badge { width: 40px; height: 40px; font-size: 15px; }
+    .rule-table { font-size: 12px; }
+    .rule-table th, .rule-table td { padding: 6px 8px; }
+  }
+
+  /* ── LOGIN ── */
+  #loginScreen {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  .login-box {
+    background: var(--card); border: 1.5px solid var(--border);
+    border-radius: 20px; padding: 40px 36px; width: 100%; max-width: 400px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+  }
+  .login-logo { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+  .login-badge { width: 52px; height: 52px; background: var(--red); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-family: 'Fraunces', serif; font-size: 22px; font-weight: 700; color: white; }
+  .login-title { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 700; line-height: 1.1; }
+  .login-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .login-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); font-weight: 600; margin-bottom: 6px; display: block; }
+  .login-input { width: 100%; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 10px; font-family: 'Outfit', sans-serif; font-size: 15px; background: var(--surface); color: var(--text); margin-bottom: 16px; outline: none; transition: border-color 0.2s; }
+  .login-input:focus { border-color: var(--red); }
+  .login-btn { width: 100%; background: var(--red); color: white; border: none; border-radius: 10px; padding: 14px; font-family: 'Fraunces', serif; font-size: 17px; font-weight: 700; cursor: pointer; transition: all 0.2s; margin-top: 4px; }
+  .login-btn:hover { background: #a93226; transform: translateY(-1px); }
+  .login-error { background: var(--red-light); color: var(--red); border-radius: 8px; padding: 10px 14px; font-size: 13px; margin-top: 12px; display: none; }
+
+  /* ── ADMIN PANEL ── */
+  #adminScreen { display: none; }
+  .admin-header { padding: 28px 0 20px; border-bottom: 2px solid var(--text); margin-bottom: 28px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .admin-title { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 700; }
+  .admin-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .admin-tabs { display: flex; gap: 0; border-bottom: 2px solid var(--border); margin-bottom: 28px; }
+  .admin-tab { padding: 10px 20px; font-size: 14px; font-weight: 500; cursor: pointer; background: none; border: none; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -2px; font-family: 'Outfit', sans-serif; transition: all 0.2s; }
+  .admin-tab.active { color: var(--blue); border-bottom-color: var(--blue); font-weight: 600; }
+  .admin-section { display: none; }
+  .admin-section.active { display: block; }
+  .admin-card { background: var(--card); border: 1.5px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+  .admin-card h3 { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .admin-card .ac-sub { font-size: 12px; color: var(--muted); margin-bottom: 16px; font-style: italic; }
+  .field-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .field-row input, .field-row select { flex: 1; min-width: 120px; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 8px; font-family: 'Outfit', sans-serif; font-size: 14px; background: var(--surface); color: var(--text); outline: none; }
+  .field-row input:focus { border-color: var(--blue); }
+  .adm-btn { padding: 10px 18px; border-radius: 8px; font-family: 'Fraunces', serif; font-size: 14px; font-weight: 700; cursor: pointer; border: none; transition: all 0.2s; white-space: nowrap; }
+  .adm-btn-primary { background: var(--blue); color: white; }
+  .adm-btn-primary:hover { background: #133a63; }
+  .adm-btn-danger { background: var(--red-light); color: var(--red); border: 1.5px solid #e0b0ac; }
+  .adm-btn-danger:hover { background: var(--red); color: white; }
+  .adm-btn-success { background: var(--green-light); color: var(--green); border: 1.5px solid #8ccba8; }
+  .adm-btn-success:hover { background: var(--green); color: white; }
+  .user-row { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  .user-row .u-name { flex: 1; font-weight: 600; font-size: 14px; min-width: 120px; }
+  .user-row .u-role { font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 600; }
+  .u-role.admin { background: var(--blue-light); color: var(--blue); }
+  .u-role.user { background: var(--gold-light); color: var(--gold); }
+  .edit-area { width: 100%; min-height: 80px; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 8px; font-family: 'Outfit', sans-serif; font-size: 14px; background: var(--surface); color: var(--text); resize: vertical; outline: none; line-height: 1.5; }
+  .edit-area:focus { border-color: var(--blue); }
+  .content-item { background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; margin-bottom: 12px; overflow: hidden; }
+  .content-item-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; cursor: pointer; gap: 10px; }
+  .content-item-title { font-weight: 600; font-size: 14px; flex: 1; }
+  .content-item-body { display: none; padding: 0 16px 16px; border-top: 1px solid var(--border); }
+  .content-item.open .content-item-body { display: block; }
+  .content-item-body label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 600; margin: 12px 0 5px; }
+  .adm-toast { position: fixed; bottom: 24px; right: 24px; background: var(--green); color: white; padding: 12px 20px; border-radius: 10px; font-size: 14px; font-weight: 600; opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 9999; }
+  .logout-btn { background: transparent; border: 1.5px solid var(--border); border-radius: 8px; padding: 8px 16px; font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; transition: all 0.2s; }
+  .logout-btn:hover { border-color: var(--red); color: var(--red); }
+</style>
+</head>
+<body>
+
+<!-- ═══ LOGIN SCREEN ═══ -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="login-badge">AZ</div>
+      <div>
+        <div class="login-title">Manejo Arizona</div>
+        <div class="login-sub">Inicia sesión para continuar · Sign in to continue</div>
+      </div>
+    </div>
+    <label class="login-label">Usuario · Username</label>
+    <input class="login-input" id="loginUser" type="text" placeholder="Tu nombre de usuario" autocomplete="username" onkeydown="if(event.key==='Enter')doLogin()">
+    <label class="login-label">Contraseña · Password</label>
+    <input class="login-input" id="loginPass" type="password" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+    <button class="login-btn" onclick="doLogin()">Entrar · Sign In</button>
+    <div class="login-error" id="loginError">Usuario o contraseña incorrectos · Incorrect username or password</div>
+  </div>
+</div>
+
+<!-- ═══ ADMIN SCREEN ═══ -->
+<div id="adminScreen">
+  <div class="container">
+    <div class="admin-header">
+      <div>
+        <div class="admin-title">⚙️ Panel de Administración</div>
+        <div class="admin-sub">Admin Panel · Manejo Arizona</div>
+      </div>
+      <button class="logout-btn" onclick="doLogout()">Cerrar sesión · Log out</button>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="showAdminTab('users')">👥 Usuarios · Users</button>
+      <button class="admin-tab" onclick="showAdminTab('guia')">📚 Guía</button>
+      <button class="admin-tab" onclick="showAdminTab('glosario')">📖 Glosario</button>
+    </div>
+
+    <!-- USERS SECTION -->
+    <div id="adm-users" class="admin-section active">
+      <div class="admin-card">
+        <h3>Agregar Nuevo Usuario · Add New User</h3>
+        <div class="ac-sub">Los usuarios regulares solo pueden acceder al examen de práctica · Regular users can only access the practice exam</div>
+        <div class="field-row">
+          <input id="newUsername" type="text" placeholder="Nombre de usuario · Username">
+          <input id="newPassword" type="password" placeholder="Contraseña · Password">
+          <select id="newRole">
+            <option value="user">Usuario · User</option>
+            <option value="admin">Admin</option>
+          </select>
+          <button class="adm-btn adm-btn-primary" onclick="addUser()">+ Agregar</button>
+        </div>
+      </div>
+      <div class="admin-card">
+        <h3>Usuarios Registrados · Registered Users</h3>
+        <div class="ac-sub">Haz clic en la papelera para eliminar un usuario · Click the trash icon to delete a user</div>
+        <div id="userList"></div>
+      </div>
+    </div>
+
+    <!-- GUIA SECTION -->
+    <div id="adm-guia" class="admin-section">
+      <div class="admin-card">
+        <h3>Editar Contenido de la Guía · Edit Guide Content</h3>
+        <div class="ac-sub">Expande cada capítulo para editar su introducción y notas adicionales · Expand each chapter to edit its intro and notes</div>
+        <div id="guiaEditorList"></div>
+        <button class="adm-btn adm-btn-success" style="margin-top:16px;width:100%" onclick="saveGuiaEdits()">💾 Guardar cambios · Save changes</button>
+      </div>
+    </div>
+
+    <!-- GLOSARIO SECTION -->
+    <div id="adm-glosario" class="admin-section">
+      <div class="admin-card">
+        <h3>Editar Glosario · Edit Glossary</h3>
+        <div class="ac-sub">Edita términos existentes o agrega nuevos · Edit existing terms or add new ones</div>
+        <div id="glosarioEditorList"></div>
+        <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border)">
+          <h3 style="margin-bottom:12px">+ Agregar término · Add term</h3>
+          <div class="field-row">
+            <input id="newTermEs" type="text" placeholder="Español">
+            <input id="newTermEn" type="text" placeholder="English">
+          </div>
+          <div class="field-row">
+            <input id="newTermNote" type="text" placeholder="Nota explicativa · Explanatory note">
+            <button class="adm-btn adm-btn-primary" onclick="addGlosarioTerm()">+ Agregar</button>
+          </div>
+        </div>
+        <button class="adm-btn adm-btn-success" style="margin-top:16px;width:100%" onclick="saveGlosarioEdits()">💾 Guardar cambios · Save changes</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="adm-toast" id="admToast">✓ Guardado</div>
+<div id="appScreen" style="display:none">
+<div class="container">
+  <header>
+    <div class="header-left">
+      <div class="flag">🇲🇽🇺🇸</div>
+      <div class="header-title">
+        <h1>Manejo Arizona</h1>
+        <div class="subtitle">Examen de Práctica Bilingüe · Bilingual Practice Exam</div>
+      </div>
+    </div>
+    <div class="score-pill" id="scorePill">0/0</div>
+  </header>
+
+  <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showTab('practice')">📝 Práctica</button>
+    <button class="nav-tab" onclick="showTab('guide')">📚 Guía</button>
+    <button class="nav-tab" onclick="showTab('glossary')">📖 Glosario</button>
+  </div>
+
+  <!-- ═══ GUIDE TAB ═══ -->
+  <div id="tab-guide" style="display:none">
+
+    <div class="guide-intro">
+      <h2>📚 Guía Completa de Manejo</h2>
+      <div class="g-sub">Complete Arizona Driving Guide</div>
+      <p>Lee cada capítulo para aprender todo lo que necesitas saber antes de tomar el examen. Cada sección está en español con explicaciones en inglés para que aprendas ambos idiomas al mismo tiempo.</p>
+      <p style="margin-top:6px;font-size:12px;color:var(--muted);font-style:italic">Read each chapter to learn everything you need before taking the exam. Each section is in Spanish with English explanations so you learn both languages at the same time.</p>
+    </div>
+
+    <!-- CHAPTER 1: SIGNS -->
+    <div class="chapter-card" id="ch-signs">
+      <div class="chapter-header" onclick="toggleChapter('ch-signs')">
+        <div class="chapter-badge" style="background:#fdeaea">🚦</div>
+        <div class="chapter-header-text">
+          <div class="chapter-title-es">Capítulo 1 · Señales, Semáforos y Marcas</div>
+          <div class="chapter-title-en">Signs, Signals & Road Markings</div>
+        </div>
+        <div class="chapter-chevron">▾</div>
+      </div>
+      <div class="chapter-body">
+
+        <div class="lesson-section">
+          <div class="lesson-h">¿Por qué son importantes las señales?</div>
+          <div class="lesson-h-en">Why are signs important?</div>
+          <div class="lesson-p">Las señales de tránsito te comunican las reglas, peligros y direcciones de la carretera. Están diseñadas con formas y colores específicos para que puedas identificarlas incluso antes de leer el texto.</div>
+          <div class="lesson-p-en">Traffic signs communicate rules, hazards, and directions. They are designed with specific shapes and colors so you can identify them even before reading the text.</div>
+        </div>
+
+        <div class="lesson-section">
+          <div class="lesson-h">Formas de las Señales · Sign Shapes</div>
+          <div class="lesson-h-en">Each shape has a specific meaning</div>
+          <div class="sign-grid">
+            <div class="sign-item"><span class="sign-shape">🛑</span><div class="sign-name-es">Octágono</div><div class="sign-name-en">Octagon</div><div class="sign-detail">ALTO · STOP — siempre rojo</div></div>
+            <div class="sign-item"><span class="sign-shape">🔶</span><div class="sign-name-es">Rombo</div><div class="sign-name-en">Diamond</div><div class="sign-detail">Advertencia de peligro · Warning</div></div>
+            <div class="sign-item"><span class="sign-shape">⬛</span><div class="sign-name-es">Rectángulo</div><div class="sign-name-en">Rectangle</div><div class="sign-detail">Regulación / Información · Regulatory</div></div>
+            <div class="sign-item"><span class="sign-shape">🔵</span><div class="sign-name-es">Círculo</div><div class="sign-name-en">Circle</div><div class="sign-detail">Ferrocarril exclusivamente · Railroad only</div></div>
+            <div class="sign-item"><span class="sign-shape">🏠</span><div class="sign-name-es">Pentágono</div><div class="sign-name-en">Pentagon (5 sides)</div><div class="sign-detail">Zona escolar · School zone</div></div>
+            <div class="sign-item"><span class="sign-shape">🚩</span><div class="sign-name-es">Banderín</div><div class="sign-name-en">Pennant</div><div class="sign-detail">No rebasar · No passing — siempre a la izquierda</div></div>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <div class="lesson-h">Colores de las Señales · Sign Colors</div>
+          <div class="lesson-h-en">Colors communicate meaning at a glance</div>
+          <table class="rule-table">
+            <tr><th>Color</th><th>Significado · Meaning</th><th>Ejemplo · Example</th></tr>
+            <tr><td class="es-col" style="color:#c0392b;font-weight:700">🔴 Rojo</td><td>Alto, prohibición · Stop, prohibition</td><td class="en-col">Stop sign, do not enter</td></tr>
+            <tr><td class="es-col" style="color:#c9820a;font-weight:700">🟡 Amarillo</td><td>Advertencia · Warning</td><td class="en-col">Curves, pedestrians, school</td></tr>
+            <tr><td class="es-col" style="color:#e67e22;font-weight:700">🟠 Naranja</td><td>Zona de construcción · Work zone</td><td class="en-col">Construction, road work</td></tr>
+            <tr><td class="es-col" style="color:#1a7a4a;font-weight:700">🟢 Verde</td><td>Guía de dirección · Direction guide</td><td class="en-col">Highway exits, distances</td></tr>
+            <tr><td class="es-col" style="color:#1a4a7a;font-weight:700">🔵 Azul</td><td>Servicios · Services</td><td class="en-col">Gas, food, hospital</td></tr>
+            <tr><td class="es-col">⬜ Blanco</td><td>Regulación · Regulatory</td><td class="en-col">Speed limits, lane rules</td></tr>
+          </table>
+        </div>
+
+        <div class="lesson-section">
+          <div class="lesson-h">Semáforos · Traffic Lights</div>
+          <div class="lesson-h-en">What each light means</div>
+          <table class="rule-table">
+            <tr><th>Luz · Light</th><th>Significado · Meaning</th></tr>
+            <tr><td class="es-col">🔴 Rojo fijo</td><td>Pare completamente · Stop completely</td></tr>
+            <tr><td class="es-col">🔴 Rojo intermitente</td><td>Igual que señal de ALTO · Same as stop sign — pare y avance cuando sea seguro</td></tr>
+            <tr><td class="es-col">🟡 Amarillo fijo</td><td>Prepárese a parar · Prepare to stop (no acelere)</td></tr>
+            <tr><td class="es-col">🟡 Amarillo intermitente</td><td>Reduzca velocidad, proceda con cuidado · Slow down, proceed with caution</td></tr>
+            <tr><td class="es-col">🟢 Verde fijo</td><td>Avance si la vía está despejada · Proceed if way is clear</td></tr>
+            <tr><td class="es-col">🔴 Flecha roja</td><td>NO gire en esa dirección · Do NOT turn that direction</td></tr>
+            <tr><td class="es-col">🟡 Flecha amarilla intermitente</td><td>Gire con cuidado, ceda el paso · Turn with caution, yield to traffic</td></tr>
+            <tr><td class="es-col">🟢 Flecha verde</td><td>Gire en esa dirección, vía libre · Turn that direction, way is clear</td></tr>
+          </table>
+          <div class="memory-card">
+            <div class="mem-label">💡 Truco para recordar · Memory Tip</div>
+            <div class="mem-es">Semáforo apagado = Alto de 4 vías</div>
+            <div class="mem-en">An inoperative traffic light = treat as a 4-way stop sign</div>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <div class="lesson-h">Marcas en la Carretera · Road Markings</div>
+          <div class="lesson-h-en">Lines painted on the road</div>
+          <table class="rule-table">
+            <tr><th>Marca · Marking</th><th>Qué significa · What it means</th></tr>
+            <tr><td class="es-col">Línea amarilla continua doble</td><td>No rebasar en ninguna dirección · No passing either direction. Solo puede cruzarla para girar a la izquierda.</td></tr>
+            <tr><td class="es-col">Línea amarilla discontinua (punteada)</td><td>Puede rebasar cuando sea seguro · May pass when safe</td></tr>
+            <tr><td class="es-col">Línea blanca continua entre carriles</td><td>No cambie de carril · Do not change lanes (near intersections)</td></tr>
+            <tr><td class="es-col">Línea blanca discontinua</td><td>Puede cambiar de carril con precaución · May change lanes with caution</td></tr>
+            <tr><td class="es-col">Línea blanca sólida al borde derecho</td><td>Borde de la carretera · Edge of road</td></tr>
+          </table>
+        </div>
+
+        <div class="lesson-section">
+          <div class="lesson-h">Bordillos Pintados · Painted Curbs</div>
+          <div class="lesson-h-en">Curb colors tell you where you can and cannot stop</div>
+          <table class="rule-table">
+            <tr><th>Color</th><th>Significado · Meaning</th></tr>
+            <tr><td class="es-col" style="color:#c0392b;font-weight:700">Rojo · Red</td><td>Prohibido detenerse, pararse o estacionarse en cualquier momento · No stopping, standing, or parking at any time</td></tr>
+            <tr><td class="es-col" style="color:#c9820a;font-weight:700">Amarillo · Yellow</td><td>Puede cargar/descargar, pero debe quedarse en el vehículo · Stop to load/unload, driver must stay with vehicle</td></tr>
+            <tr><td class="es-col">Blanco · White</td><td>Solo para subir o bajar pasajeros · Passenger pick-up and drop-off only</td></tr>
+          </table>
+        </div>
+
+        <div class="warn-box">
+          <div class="warn-label">⚠️ Importante · Important</div>
+          <div class="warn-es">Las señales anaranjadas en zonas de construcción son OBLIGATORIAS. Las multas se duplican. No las ignore.</div>
+          <div class="warn-en">Orange construction zone signs are MANDATORY. Fines are doubled. Do not ignore them.</div>
+        </div>
+
+        <button class="practice-link-btn" onclick="goToPractice('signs')">✏️ Practicar preguntas de Señales · Practice Signs Questions</button>
+      </div>
+    </div>
+
+    <!-- CHAPTER 2: RULES -->
+    <div class="chapter-card" id="ch-rules">
+      <div class="chapter-header" onclick="toggleChapter('ch-rules')">
+        <div class="chapter-badge" style="background:#fef5e4">📋</div>
+        <div class="chapter-header-text">
+          <div class="chapter-title-es">Capítulo 2 · Reglas de Tránsito y Velocidades</div>
+          <div class="chapter-title-en">Traffic Rules & Speed Limits</div>
+        </div>
+        <div class="chapter-chevron">▾</div>
+      </div>
+      <div class="chapter-body">
+
+        <div class="lesson-section">
+          <div class="lesson-h">Límites de Velocidad · Speed Limits</div>
+          <div class="lesson-h-en">Know these by heart — they appear on the exam</div>
+          <table class="rule-table">
+            <tr><th>Zona · Zone</th><th>Límite · Limit</th></tr>
+            <tr><td class="es-col">Zona escolar (con niños presentes) · School zone</td><td><strong>15 mph</strong></td></tr>
+            <tr><td class="es-col">Zona residencial/comercial sin señal · Residential/business (no sign)</td><td><strong>25 mph</strong></td></tr>
+            <tr><td class="es-col">Carretera abierta sin señal · Open highway (no sign)</td><td><strong>55 mph</strong></td></tr>
+            <tr><td class="es-col">Autopista designada sin señal · Designated highway</td><td><strong>65 mph</strong></td></tr>
+            <tr><td class="es-col">Autopista rural sin señal · Rural freeway</td><td><strong>75 mph</strong></td></tr>
+          </table>
+          <div class="warn-box">
+            <div class="warn-label">⚠️ Zonas de construcción · Construction zones</div>
+            <div class="warn-es">Las multas por exceso de velocidad en zonas de construcción son el DOBLE del monto normal.</div>
+            <div class="warn-en">Speed fines in construction zones are DOUBLED from the normal amount.</div>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <div class="lesson-h">Derecho de Paso · Right of Way</div>
+          <div class="lesson-h-en">Who goes first</div>
+          <div class="lesson-p">El derecho de paso determina quién tiene prioridad en la carretera. Nunca "tome" el derecho de paso — espere a que se lo cedan.</div>
+          <div class="lesson-p-en">Right of way determines who has priority. Never "take" the right of way — wait for others to yield it to you.</div>
+          <table class="rule-table">
+            <tr><th>Situación · Situation</th><th>Quién cede el paso · Who yields</th></tr>
+            <tr><td class="es-col">Intersección sin señal, llegada simultánea</td><td>El conductor a la IZQUIERDA cede al de la derecha · Driver on LEFT yields to driver on RIGHT</td></tr>
+            <tr><td class="es-col">Calle en T (donde termina una calle)</td><td>El conductor en la calle que termina cede · Driver on the ending street yields</td></tr>
+            <tr><td class="es-col">Rotonda · Roundabout</td><td>Quien entra cede a quien ya está adentro · Entering driver yields to drivers inside</td></tr>
+            <tr><td class="es-col">Vehículos de emergencia · Emergency vehicles</td><td>TODOS deben ceder, moverse a la derecha y parar · ALL must yield, pull right, and stop</td></tr>
+            <tr><td class="es-col">Peatones en cruce marcado · Pedestrians in crosswalk</td><td>Siempre ceda a los peatones · Always yield to pedestrians</td></tr>
+          </table>
+        </div>
+
+        <div class="lesson-section">
+          <div class="lesson-h">Reglas para Rebasar · Passing Rules</div>
+          <div class="lesson-h-en">When you can and cannot pass another vehicle</div>
+          <div class="lesson-p"><strong>Puede rebasar cuando:</strong> hay una línea amarilla discontinua en su lado, la vía está despejada, no hay intersección, puente, túnel o ferrocarril a menos de 100 pies.</div>
+          <div class="lesson-p-en"><strong>You may pass when:</strong> there is a broken yellow line on your side, the road ahead is clear, and no intersection, bridge, tunnel, or railroad crossing is within 100 feet.</div>
+          <div class="warn-box">
+            <div class="warn-label">❌ NUNCA está permitido rebasar · NEVER permitted to pass</div>
+            <div class="warn-es">• Manejando fuera de la parte pavimentada de la carretera<br>• En curvas o colinas sin visibilidad<br>• A menos de 100 pies de una intersección, puente, túnel o cruce de tren<br>• Cuando hay línea amarilla continua en su lado</div>
+            <div class="warn-en">• By driving off the paved portion of the road<br>• On curves or hills without clear visibility<br>• Within 100 feet of an intersection, bridge, tunnel, or railroad crossing<br>• When there is a solid yellow line on your side</div>
+          </div>
+          <div class="tip-box">
+            <div class="tip-label">✅ Cuándo regresar al carril derecho · When to return to the right lane</div>
+            <div class="tip-es">Regrese al carril derecho solo cuando pueda ver AMBOS faros delanteros del vehículo rebasado en su espejo retrovisor.</div>
+            <div class="tip-en">Return to the right lane only when you can see BOTH headlights of the passed vehicle in your rearview mirror.</div>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <div class="lesson-h">Autobús Escolar · School Bus</div>
+          <div class="lesson-h-en">One of the most important rules for protecting children</div>
+          <div class="lesson-p">Cuando un autobús escolar está detenido con las luces rojas intermitentes activadas, TODOS los conductores deben detenerse — independientemente de la dirección en que viajan.</div>
+          <div class="lesson-p-en">When a school bus is stopped with flashing red lights, ALL drivers must stop — regardless of the direction they are traveling.</div>
+          <div class="memory-card">
+            <div class="mem-label">💡 Excepción importante · Important exception</div>
+            <div class="mem-es">En una autopista DIVIDIDA con barrera física en el centro: los conductores del carril opuesto NO necesitan detenerse.</div>
+            <div class="mem-en">On a DIVIDED highway with a physical barrier (not just paint): drivers in the opposite lane do NOT need to stop.</div>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <div class="lesson-h">Señalización de Giros · Turn Signaling</div>
+          <div class="lesson-h-en">You must signal before every turn</div>
+          <div class="lesson-p">Debe activar su señalizador de giro al menos <strong>100 pies (aproximadamente 4 segundos)</strong> antes de girar o cambiar de carril.</div>
+          <div class="lesson-p-en">You must activate your turn signal at least <strong>100 feet (approximately 4 seconds)</strong> before turning or changing lanes.</div>
+        </div>
+
+        <div class="lesson-section">
+          <div class="lesson-h">Carril HOV · HOV / Carpool Lane</div>
+          <div class="lesson-h-en">High Occupancy Vehicle Lane</div>
+          <div class="lesson-p">Los carriles HOV requieren al menos <strong>2 personas</strong> incluyendo al conductor, durante los horarios publicados (generalmente lunes a viernes). Las motocicletas y autobuses también pueden usarlos.</div>
+          <div class="lesson-p-en">HOV lanes require at least <strong>2 people</strong> including the driver, during posted hours (usually Monday–Friday). Motorcycles and buses may also use them.</div>
+        </div>
+
+        <button class="practice-link-btn" onclick="goToPractice('rules')">✏️ Practicar preguntas de Reglas · Practice Rules Questions</button>
+      </div>
+    </div>
+
+    <!-- CHAPTER 3: SAFE DRIVING -->
+    <div class="chapter-card" id="ch-safety">
+      <div class="chapter-header" onclick="toggleChapter('ch-safety')">
+        <div class="chapter-badge" style="background:#e8f5ee">🛡️</div>
+        <div class="chapter-header-text">
+          <div class="chapter-title-es">Capítulo 3 · Manejo Seguro y Dispositivos Móviles</div>
+          <div class="chapter-title-en">Safe Driving & Mobile Devices</div>
+        </div>
+        <div class="chapter-chevron">▾</div>
+      </div>
+      <div class="chapter-body">
+
+        <div class="lesson-section">
+          <div class="lesson-h">Distancia de Seguimiento · Following Distance</div>
+          <div class="lesson-h-en">The space between you and the car ahead</div>
+          <div class="lesson-p">La distancia de seguimiento mínima en condiciones normales es de <strong>al menos 4 segundos</strong>. Para medirla: cuando el vehículo de adelante pase un punto fijo (un árbol, poste), cuente 4 segundos. Si pasa ese punto antes de contar 4, está demasiado cerca.</div>
+          <div class="lesson-p-en">The minimum following distance in normal conditions is <strong>at least 4 seconds</strong>. To measure it: when the vehicle ahead passes a fixed point, count 4 seconds. If you pass that point before counting 4, you are too close.</div>
+          <div class="tip-box">
+            <div class="tip-label">🌧️ En mal clima · In bad weather</div>
+            <div class="tip-es">Duplique la distancia de seguimiento (8+ segundos) y reduzca la velocidad. La lluvia, niebla y hielo aumentan la distancia necesaria para detenerse.</div>
+            <div class="tip-en">Double your following distance (8+ seconds) and reduce speed. Rain, fog, and ice greatly increase the distance needed to stop.</div>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <div class="lesson-h">Puntos Ciegos · Blind Spots</div>
+          <div class="lesson-h-en">Areas your mirrors cannot show</div>
+          <div class="lesson-p">Los puntos ciegos son áreas a los lados de su vehículo que no son visibles en ninguno de sus espejos. Siempre voltee a revisar físicamente antes de cambiar de carril. <strong>Nunca maneje en el punto ciego de otro conductor.</strong></div>
+          <div class="lesson-p-en">Blind spots are areas beside your vehicle not visible in any mirror. Always physically look before changing lanes. <strong>Never drive in another driver's blind spot.</strong></div>
+        </div>
+
+        <div class="lesson-section">
+          <div class="lesson-h">Ley de Dispositivos Inalámbricos · Wireless Device Law</div>
+          <div class="lesson-h-en">Arizona's cell phone driving law</div>
+          <div class="lesson-p">En Arizona, está <strong>prohibido</strong> sostener o apoyar un teléfono u otro dispositivo inalámbrico mientras maneja. Esto aplica incluso estando detenido en un semáforo rojo.</div>
+          <div class="lesson-p-en">In Arizona, it is <strong>prohibited</strong> to hold or support a phone or wireless device while driving. This applies even when stopped at a red light.</div>
+          <table class="rule-table">
+            <tr><th>Permitido ✅ · Allowed</th><th>Prohibido ❌ · Prohibited</th></tr>
+            <tr><td class="es-col">Llamadas en modo manos libres · Hands-free calls</td><td>Sostener el teléfono · Holding the phone</td></tr>
+            <tr><td class="es-col">Voz a texto · Voice-to-text</td><td>Enviar o leer mensajes · Sending or reading texts</td></tr>
+            <tr><td class="es-col">GPS montado en soporte · Mounted GPS</td><td>Ver videos · Watching videos</td></tr>
+            <tr><td class="es-col">Reportar una emergencia · Reporting an emergency</td><td>Grabar o transmitir · Recording or broadcasting</td></tr>
+          </table>
+        </div>
+
+        <div class="lesson-section">
+          <div class="lesson-h">Seguridad de Niños · Child Safety</div>
+          <div class="lesson-h-en">Protecting children in your vehicle</div>
+          <div class="warn-box">
+            <div class="warn-label">🚨 Regla de las bolsas de aire · Airbag rule</div>
+            <div class="warn-es">Los niños menores de 12 años NUNCA deben ir en el asiento delantero. Las bolsas de aire pueden causarles lesiones graves o la muerte.</div>
+            <div class="warn-en">Children under 12 should NEVER ride in the front seat. Airbags can cause serious injury or death to small children.</div>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <div class="lesson-h">Manejo Defensivo · Defensive Driving</div>
+          <div class="lesson-h-en">The mindset of a safe driver</div>
+          <div class="lesson-p">El manejo defensivo significa estar <strong>constantemente alerta</strong> a las condiciones de la carretera, los demás conductores y posibles peligros, y planificar con anticipación para evitarlos.</div>
+          <div class="lesson-p-en">Defensive driving means being <strong>constantly alert</strong> to road conditions, other drivers, and possible hazards, and planning ahead to avoid them.</div>
+          <div class="tip-box">
+            <div class="tip-label">✅ Hábitos del conductor defensivo · Defensive driver habits</div>
+            <div class="tip-es">• Escanee la carretera 12–15 segundos hacia adelante<br>• No maneje en los puntos ciegos de otros<br>• Deje espacio extra detrás de camiones y autobuses<br>• Anticipe lo que harán los demás conductores</div>
+            <div class="tip-en">• Scan the road 12–15 seconds ahead<br>• Don't drive in others' blind spots<br>• Leave extra space behind trucks and buses<br>• Anticipate what other drivers will do</div>
+          </div>
+        </div>
+
+        <button class="practice-link-btn" onclick="goToPractice('safety')">✏️ Practicar preguntas de Manejo Seguro · Practice Safe Driving Questions</button>
+      </div>
+    </div>
+
+    <!-- CHAPTER 4: EMERGENCIES -->
+    <div class="chapter-card" id="ch-emergency">
+      <div class="chapter-header" onclick="toggleChapter('ch-emergency')">
+        <div class="chapter-badge" style="background:#fdeaea">🚨</div>
+        <div class="chapter-header-text">
+          <div class="chapter-title-es">Capítulo 4 · Emergencias y Vehículos de Emergencia</div>
+          <div class="chapter-title-en">Emergencies & Emergency Vehicles</div>
+        </div>
+        <div class="chapter-chevron">▾</div>
+      </div>
+      <div class="chapter-body">
+
+        <div class="lesson-section">
+          <div class="lesson-h">Vehículos de Emergencia · Emergency Vehicles</div>
+          <div class="lesson-h-en">What to do when you see lights and sirens</div>
+          <div class="lesson-p">Cuando un vehículo de emergencia (ambulancia, bomberos, policía) se acerque con luces y/o sirenas, debe:</div>
+          <div class="lesson-p-en">When an emergency vehicle (ambulance, fire truck, police) approaches with lights and/or sirens, you must:</div>
+          <div class="tip-box">
+            <div class="tip-label">📋 Pasos a seguir · Steps to follow</div>
+            <div class="tip-es">1. Ceda el paso inmediatamente<br>2. Muévase a la orilla DERECHA de la carretera<br>3. Deténgase completamente<br>4. Espere hasta que el vehículo haya pasado completamente<br>5. Reanude la marcha con cuidado</div>
+            <div class="tip-en">1. Yield immediately<br>2. Pull to the RIGHT side of the road<br>3. Stop completely<br>4. Wait until the vehicle has fully passed<br>5. Resume driving carefully</div>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <div class="lesson-h">Ley de Ceder el Paso · Move Over Law</div>
+          <div class="lesson-h-en">Arizona's Move Over Law — ARS 28-775</div>
+          <div class="lesson-p">Cuando vea cualquier vehículo con luces intermitentes detenido en la orilla de una autopista de múltiples carriles, DEBE:</div>
+          <div class="lesson-p-en">When you see any vehicle with flashing lights stopped on the shoulder of a multi-lane highway, you MUST:</div>
+          <table class="rule-table">
+            <tr><th>Si es seguro · If safe</th><th>Si no es seguro · If not safe</th></tr>
+            <tr><td class="es-col">Cambie al carril más alejado de la orilla · Move to the lane farthest from the shoulder</td><td>Reduzca la velocidad y proceda con precaución · Reduce speed and proceed with caution</td></tr>
+          </table>
+          <div class="memory-card">
+            <div class="mem-label">💡 ¿A quiénes aplica? · Who does it apply to?</div>
+            <div class="mem-es">A TODOS los vehículos con luces en la orilla: policía, bomberos, ambulancias, grúas, vehículos de carretera y más.</div>
+            <div class="mem-en">ALL vehicles with lights on the shoulder: police, fire, ambulances, tow trucks, highway vehicles, and more.</div>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <div class="lesson-h">Distancias de Seguridad en Emergencias · Emergency Safety Distances</div>
+          <div class="lesson-h-en">Required following distances behind emergency vehicles</div>
+          <table class="rule-table">
+            <tr><th>Vehículo · Vehicle</th><th>Distancia mínima · Minimum distance</th></tr>
+            <tr><td class="es-col">Camión de bomberos en emergencia · Fire truck responding</td><td><strong>500 pies · 500 feet</strong></td></tr>
+            <tr><td class="es-col">Vehículo de policía en emergencia · Police vehicle responding</td><td><strong>300 pies · 300 feet</strong></td></tr>
+          </table>
+        </div>
+
+        <div class="lesson-section">
+          <div class="lesson-h">Vehículo Descompuesto · Vehicle Breakdown</div>
+          <div class="lesson-h-en">What to do if your vehicle breaks down</div>
+          <div class="tip-box">
+            <div class="tip-label">📋 En la autopista · On the freeway</div>
+            <div class="tip-es">1. Muévase a la orilla DERECHA lo más lejos posible<br>2. Active las luces de emergencia (intermitentes)<br>3. Coloque el freno de mano y ponga la palanca en "Park"<br>4. Permanezca en el vehículo si es seguro, o aléjese de la carretera</div>
+            <div class="tip-en">1. Pull to the RIGHT shoulder as far as possible<br>2. Turn on emergency flashers (hazard lights)<br>3. Set parking brake and shift to Park<br>4. Stay in the vehicle if safe, or move far from the road</div>
+          </div>
+          <div class="warn-box">
+            <div class="warn-label">🚂 En las vías del tren · On railroad tracks</div>
+            <div class="warn-es">Si su vehículo se descompone en las vías del ferrocarril, salga INMEDIATAMENTE y aléjese de las vías. No espere dentro del vehículo.</div>
+            <div class="warn-en">If your vehicle stalls on railroad tracks, get out IMMEDIATELY and move away from the tracks. Do not wait inside the vehicle.</div>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <div class="lesson-h">Consecuencias de Pasarse un Semáforo en Rojo · Running a Red Light</div>
+          <div class="lesson-h-en">Serious consequences for a serious violation</div>
+          <table class="rule-table">
+            <tr><th>Resultado · Outcome</th><th>Multa · Fine</th><th>Suspensión · Suspension</th></tr>
+            <tr><td class="es-col">Lesiones graves · Life-threatening injuries</td><td>Hasta $500 · Up to $500</td><td>3 meses · 3 months</td></tr>
+            <tr><td class="es-col">Muerte · Death caused</td><td>Hasta $1,000 · Up to $1,000</td><td>6 meses · 6 months</td></tr>
+            <tr><td class="es-col">Cualquier condena · Any conviction</td><td colspan="2">Escuela de Supervivencia de Tráfico obligatoria · Traffic Survival School required</td></tr>
+          </table>
+        </div>
+
+        <button class="practice-link-btn" onclick="goToPractice('emergency')">✏️ Practicar preguntas de Emergencias · Practice Emergency Questions</button>
+      </div>
+    </div>
+
+    <!-- CHAPTER 5: SHARING THE ROAD -->
+    <div class="chapter-card" id="ch-sharing">
+      <div class="chapter-header" onclick="toggleChapter('ch-sharing')">
+        <div class="chapter-badge" style="background:#e8f0f8">🚲</div>
+        <div class="chapter-header-text">
+          <div class="chapter-title-es">Capítulo 5 · Compartir la Vía</div>
+          <div class="chapter-title-en">Sharing the Road</div>
+        </div>
+        <div class="chapter-chevron">▾</div>
+      </div>
+      <div class="chapter-body">
+
+        <div class="lesson-section">
+          <div class="lesson-h">Ciclistas · Bicyclists</div>
+          <div class="lesson-h-en">Cyclists have the same rights as drivers</div>
+          <div class="lesson-p">Los ciclistas tienen los <strong>mismos derechos y responsabilidades</strong> que los conductores de vehículos motorizados bajo la ley de Arizona.</div>
+          <div class="lesson-p-en">Bicyclists have the <strong>same rights and responsibilities</strong> as motor vehicle drivers under Arizona law.</div>
+          <table class="rule-table">
+            <tr><th>Regla · Rule</th><th>Detalle · Detail</th></tr>
+            <tr><td class="es-col">Distancia al rebasar · Passing clearance</td><td>Mínimo 3 pies de espacio · Minimum 3 feet of clearance</td></tr>
+            <tr><td class="es-col">Claxon · Horn</td><td>NO toque el claxon — puede asustar al ciclista y causar un accidente · Do NOT honk — can startle them and cause a crash</td></tr>
+            <tr><td class="es-col">Luces de noche · Lights at night</td><td>Atenúe sus luces cerca de ciclistas · Dim headlights near cyclists</td></tr>
+          </table>
+        </div>
+
+        <div class="lesson-section">
+          <div class="lesson-h">Motocicletas · Motorcycles</div>
+          <div class="lesson-h-en">Motorcycles deserve full respect on the road</div>
+          <div class="lesson-p">Las motocicletas tienen derecho al <strong>ancho completo de su carril</strong>. Nunca comparta el mismo carril lado a lado con una motocicleta.</div>
+          <div class="lesson-p-en">Motorcycles are entitled to the <strong>full width of their lane</strong>. Never share the same lane side-by-side with a motorcycle.</div>
+          <div class="memory-card">
+            <div class="mem-label">💡 Filtrado de carriles · Lane filtering (NEW law)</div>
+            <div class="mem-es">Legal solo cuando: (1) la vía tiene 2+ carriles en la misma dirección, (2) el límite de velocidad es ≤45 mph, y (3) la motocicleta viaja a ≤15 mph.</div>
+            <div class="mem-en">Legal only when: (1) road has 2+ lanes same direction, (2) speed limit is ≤45 mph, and (3) motorcycle travels ≤15 mph.</div>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <div class="lesson-h">Camiones Grandes · Large Trucks</div>
+          <div class="lesson-h-en">Extra care needed near big trucks</div>
+          <div class="lesson-p">Los camiones grandes tienen <strong>puntos ciegos enormes</strong> (zonas "No-Zone") en los cuatro lados. Si no puede ver al conductor en el espejo del camión, el conductor no puede verle a usted.</div>
+          <div class="lesson-p-en">Large trucks have <strong>huge blind spots</strong> ("No-Zones") on all four sides. If you can't see the truck driver in their mirror, they can't see you.</div>
+          <div class="warn-box">
+            <div class="warn-label">⚠️ No corte el paso a camiones · Do not cut off trucks</div>
+            <div class="warn-es">Los camiones tardan el doble de tiempo en detenerse que los autos. No se ponga delante de uno y frene súbitamente.</div>
+            <div class="warn-en">Trucks take twice as long to stop as cars. Do not cut in front of one and brake suddenly.</div>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <div class="lesson-h">Vehículos de Movimiento Lento · Slow-Moving Vehicles</div>
+          <div class="lesson-h-en">Farm and agricultural equipment on the road</div>
+          <div class="lesson-p">Los vehículos de movimiento lento (tractores, maquinaria agrícola) muestran un <strong>triángulo naranja</strong> en la parte trasera y viajan a un máximo de <strong>25 mph</strong>. Sea paciente y espere una oportunidad segura para rebasar.</div>
+          <div class="lesson-p-en">Slow-moving vehicles display an <strong>orange triangle</strong> on the back and travel at a maximum of <strong>25 mph</strong>. Be patient and wait for a safe opportunity to pass.</div>
+        </div>
+
+        <button class="practice-link-btn" onclick="goToPractice('sharing')">✏️ Practicar preguntas de Compartir la Vía · Practice Sharing the Road Questions</button>
+      </div>
+    </div>
+
+    <!-- CHAPTER 6: PARKING -->
+    <div class="chapter-card" id="ch-parking">
+      <div class="chapter-header" onclick="toggleChapter('ch-parking')">
+        <div class="chapter-badge" style="background:#f0f0f0">🅿️</div>
+        <div class="chapter-header-text">
+          <div class="chapter-title-es">Capítulo 6 · Estacionamiento</div>
+          <div class="chapter-title-en">Parking</div>
+        </div>
+        <div class="chapter-chevron">▾</div>
+      </div>
+      <div class="chapter-body">
+
+        <div class="lesson-section">
+          <div class="lesson-h">Estacionamiento en Cuestas · Parking on Hills</div>
+          <div class="lesson-h-en">The most common parking question on the exam</div>
+          <div class="lesson-p">El objetivo es siempre el mismo: si el auto se mueve, debe alejarse del tráfico, no hacia él.</div>
+          <div class="lesson-p-en">The goal is always the same: if the car moves, it should roll away from traffic, not into it.</div>
+          <table class="rule-table">
+            <tr><th>Situación · Situation</th><th>Dirección de las ruedas · Wheel direction</th></tr>
+            <tr><td class="es-col">Cuesta abajo CON bordillo · Downhill WITH curb</td><td>Hacia el bordillo (derecha) · Toward curb (right) ➡️ + freno de mano</td></tr>
+            <tr><td class="es-col">Cuesta arriba CON bordillo · Uphill WITH curb</td><td>Alejadas del bordillo (izquierda) · Away from curb (left) ⬅️ + freno de mano</td></tr>
+            <tr><td class="es-col">Cuesta abajo SIN bordillo · Downhill NO curb</td><td>Hacia la orilla (derecha) · Toward shoulder (right) ➡️ + freno de mano</td></tr>
+            <tr><td class="es-col">Cuesta arriba SIN bordillo · Uphill NO curb</td><td>Hacia la orilla (derecha) · Toward shoulder (right) ➡️ + freno de mano</td></tr>
+          </table>
+          <div class="memory-card">
+            <div class="mem-label">💡 Truco fácil · Easy trick</div>
+            <div class="mem-es">Sin bordillo: ruedas siempre a la DERECHA (hacia la orilla). Con bordillo cuesta abajo: ruedas a la DERECHA. Con bordillo cuesta arriba: ruedas a la IZQUIERDA.</div>
+            <div class="mem-en">No curb: wheels always RIGHT (toward shoulder). Curb downhill: wheels RIGHT. Curb uphill: wheels LEFT.</div>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <div class="lesson-h">Lugares Prohibidos para Estacionarse · No-Parking Zones</div>
+          <div class="lesson-h-en">You will be ticketed or towed in these areas</div>
+          <table class="rule-table">
+            <tr><th>Lugar · Location</th><th>Distancia · Distance</th></tr>
+            <tr><td class="es-col">Hidrante contra incendios · Fire hydrant</td><td><strong>15 pies / 15 feet</strong></td></tr>
+            <tr><td class="es-col">Cruce de ferrocarril · Railroad crossing</td><td><strong>50 pies / 50 feet</strong></td></tr>
+            <tr><td class="es-col">Cruce peatonal · Crosswalk</td><td><strong>20 pies / 20 feet</strong></td></tr>
+            <tr><td class="es-col">Frente a entrada de vehículos · In front of driveway</td><td>Completamente prohibido · Always prohibited</td></tr>
+            <tr><td class="es-col">Banqueta / acera · Sidewalk</td><td>Siempre prohibido · Always prohibited</td></tr>
+            <tr><td class="es-col">Dentro de una intersección · Inside an intersection</td><td>Siempre prohibido · Always prohibited</td></tr>
+            <tr><td class="es-col">En un puente o túnel · Bridge or tunnel</td><td>Siempre prohibido · Always prohibited</td></tr>
+            <tr><td class="es-col">En la autopista · Freeway</td><td>Solo en emergencias · Emergency only</td></tr>
+          </table>
+        </div>
+
+        <button class="practice-link-btn" onclick="goToPractice('parking')">✏️ Practicar preguntas de Estacionamiento · Practice Parking Questions</button>
+      </div>
+    </div>
+
+    <!-- CHAPTER 7: LICENSING -->
+    <div class="chapter-card" id="ch-license">
+      <div class="chapter-header" onclick="toggleChapter('ch-license')">
+        <div class="chapter-badge" style="background:#fef5e4">🪪</div>
+        <div class="chapter-header-text">
+          <div class="chapter-title-es">Capítulo 7 · Licencias, Seguros y Requisitos Legales</div>
+          <div class="chapter-title-en">Licenses, Insurance & Legal Requirements</div>
+        </div>
+        <div class="chapter-chevron">▾</div>
+      </div>
+      <div class="chapter-body">
+
+        <div class="lesson-section">
+          <div class="lesson-h">Tipos de Licencia en Arizona · License Types</div>
+          <div class="lesson-h-en">Arizona has different license classes</div>
+          <table class="rule-table">
+            <tr><th>Clase · Class</th><th>Descripción · Description</th></tr>
+            <tr><td class="es-col">Permiso de aprendizaje · Instruction permit</td><td>Edad mínima: 15 años y 6 meses · Min. age: 15 years 6 months. Válido para practicar con supervisor.</td></tr>
+            <tr><td class="es-col">Clase G (Graduada) · Class G</td><td>Para conductores de 16 a menores de 18 años · For drivers 16 to under 18. Tiene restricciones.</td></tr>
+            <tr><td class="es-col">Clase D · Class D</td><td>Licencia estándar para conductores de 18+ · Standard license for 18+ drivers</td></tr>
+            <tr><td class="es-col">CDL Clase A, B, C</td><td>Vehículos comerciales y transporte de pasajeros · Commercial and passenger transport vehicles</td></tr>
+          </table>
+        </div>
+
+        <div class="lesson-section">
+          <div class="lesson-h">Licencia Graduada Clase G · Class G Graduated License</div>
+          <div class="lesson-h-en">Requirements and restrictions for teen drivers</div>
+          <table class="rule-table">
+            <tr><th>Requisito · Requirement</th><th>Detalle · Detail</th></tr>
+            <tr><td class="es-col">Edad mínima · Minimum age</td><td>16 años · 16 years old</td></tr>
+            <tr><td class="es-col">Tiempo con permiso · Permit time</td><td>Al menos 6 meses · At least 6 months</td></tr>
+            <tr><td class="es-col">Horas supervisadas sin curso · Supervised hours (no course)</td><td>30 horas (10 de noche) · 30 hours (10 at night)</td></tr>
+            <tr><td class="es-col">Horas supervisadas con curso · Supervised hours (with course)</td><td>10 horas (5 de noche) · 10 hours (5 at night)</td></tr>
+          </table>
+          <div class="warn-box">
+            <div class="warn-label">⚠️ Restricciones de la licencia Clase G · Class G restrictions</div>
+            <div class="warn-es">• Primeros 6 meses: NO manejar entre medianoche y 5:00 AM<br>• Primeros 6 meses: máximo 1 pasajero menor de 18 (excepto hermanos o si hay un padre en el asiento delantero)<br>• Primera infracción de tránsito: Escuela de Supervivencia obligatoria<br>• Segunda infracción: suspensión de 3 meses</div>
+            <div class="warn-en">• First 6 months: NO driving between midnight and 5:00 AM<br>• First 6 months: max 1 passenger under 18 (except siblings or parent in front seat)<br>• First traffic violation: Traffic Survival School required<br>• Second violation: 3-month suspension</div>
+          </div>
+        </div>
+
+        <div class="lesson-section">
+          <div class="lesson-h">Seguro de Vehículo · Vehicle Insurance</div>
+          <div class="lesson-h-en">Arizona minimum required insurance</div>
+          <div class="lesson-p">Todos los vehículos en Arizona <strong>deben tener seguro</strong>. Los mínimos requeridos son:</div>
+          <div class="lesson-p-en">All vehicles in Arizona <strong>must be insured</strong>. The required minimums are:</div>
+          <table class="rule-table">
+            <tr><th>Cobertura · Coverage</th><th>Mínimo · Minimum</th></tr>
+            <tr><td class="es-col">Lesión corporal por persona · Bodily injury per person</td><td><strong>$25,000</strong></td></tr>
+            <tr><td class="es-col">Lesión corporal por accidente (2+ personas) · Bodily injury per accident</td><td><strong>$50,000</strong></td></tr>
+            <tr><td class="es-col">Daños a la propiedad · Property damage</td><td><strong>$15,000</strong></td></tr>
+          </table>
+        </div>
+
+        <div class="lesson-section">
+          <div class="lesson-h">Plazos Importantes · Important Deadlines</div>
+          <div class="lesson-h-en">Dates you must meet by law</div>
+          <table class="rule-table">
+            <tr><th>Evento · Event</th><th>Plazo · Deadline</th></tr>
+            <tr><td class="es-col">Cambio de nombre o domicilio al MVD · Name or address change to MVD</td><td><strong>10 días · 10 days</strong></td></tr>
+            <tr><td class="es-col">Solicitar título del vehículo tras compra · Apply for title after purchase</td><td><strong>15 días · 15 days</strong></td></tr>
+            <tr><td class="es-col">Licencia AZ para nuevos residentes · AZ license for new residents</td><td>Al residir 7+ meses en el estado · After residing 7+ months in state</td></tr>
+          </table>
+        </div>
+
+        <div class="lesson-section">
+          <div class="lesson-h">Documentos de Identificación · ID Documents</div>
+          <div class="lesson-h-en">Arizona ID and Travel ID</div>
+          <table class="rule-table">
+            <tr><th>Documento</th><th>Costo · Cost</th><th>Detalle · Detail</th></tr>
+            <tr><td class="es-col">ID estándar · Standard ID</td><td>$12</td><td>Válida 8 años · Valid 8 years. Gratis para personas de 65+ o con SSI.</td></tr>
+            <tr><td class="es-col">Travel ID (REAL ID)</td><td>$25</td><td>Necesaria para vuelos domésticos y edificios federales · Required for domestic flights and federal buildings</td></tr>
+            <tr><td class="es-col">Licencia de repuesto · Replacement license</td><td>$12</td><td>Si tiene más de 12 años, debe ir al MVD en persona.</td></tr>
+          </table>
+          <div class="warn-box">
+            <div class="warn-label">⚠️ No puede tener ambos</div>
+            <div class="warn-es">La ley de Arizona prohíbe tener al mismo tiempo una tarjeta de ID y una licencia de manejo.</div>
+            <div class="warn-en">Arizona law prohibits holding both an ID card and a driver license at the same time.</div>
+          </div>
+        </div>
+
+        <button class="practice-link-btn" onclick="goToPractice('license')">✏️ Practicar preguntas de Licencias · Practice Licensing Questions</button>
+      </div>
+    </div>
+
+  </div><!-- /tab-guide -->
+
+  <!-- ═══ PRACTICE TAB ═══ -->
+  <div id="tab-practice">
+    <div id="setupScreen">
+      <div class="section-label">Tema · Topic</div>
+      <div class="topic-grid" id="topicGrid">
+        <button class="topic-btn active" data-topic="all"><span class="t-icon">🗺️</span><span class="t-es">Todos los Temas</span><span class="t-en">All Topics</span></button>
+        <button class="topic-btn" data-topic="signs"><span class="t-icon">🚦</span><span class="t-es">Señales</span><span class="t-en">Signs & Signals</span></button>
+        <button class="topic-btn" data-topic="rules"><span class="t-icon">📋</span><span class="t-es">Reglas de Tránsito</span><span class="t-en">Rules of Road</span></button>
+        <button class="topic-btn" data-topic="safety"><span class="t-icon">🛡️</span><span class="t-es">Manejo Seguro</span><span class="t-en">Safe Driving</span></button>
+        <button class="topic-btn" data-topic="license"><span class="t-icon">🪪</span><span class="t-es">Licencias</span><span class="t-en">Licensing</span></button>
+        <button class="topic-btn" data-topic="emergency"><span class="t-icon">🚨</span><span class="t-es">Emergencias</span><span class="t-en">Emergencies</span></button>
+        <button class="topic-btn" data-topic="sharing"><span class="t-icon">🚲</span><span class="t-es">Compartir la Vía</span><span class="t-en">Sharing the Road</span></button>
+        <button class="topic-btn" data-topic="parking"><span class="t-icon">🅿️</span><span class="t-es">Estacionamiento</span><span class="t-en">Parking</span></button>
+      </div>
+      <div class="section-label">Tipo de Pregunta · Question Type</div>
+      <div class="mode-row" id="modeRow">
+        <button class="mode-btn active" data-mode="multiple">Opción Múltiple<br><small style="opacity:.7;font-weight:300">Multiple Choice</small></button>
+        <button class="mode-btn" data-mode="truefalse">Verdadero/Falso<br><small style="opacity:.7;font-weight:300">True / False</small></button>
+        <button class="mode-btn" data-mode="mixed">Mezclado<br><small style="opacity:.7;font-weight:300">Mixed</small></button>
+      </div>
+      <div class="section-label">Número de Preguntas · Number of Questions</div>
+      <div class="mode-row" id="countRow">
+        <button class="mode-btn active" data-count="10">10</button>
+        <button class="mode-btn" data-count="20">20</button>
+        <button class="mode-btn" data-count="30">30</button>
+      </div>
+      <div class="bank-info" id="bankInfo">📚 160 preguntas disponibles · 160 questions available</div>
+      <button class="start-btn" onclick="startSession()">
+        ¡Comenzar el Examen!
+        <span class="start-sub">Start the Practice Test</span>
+      </button>
+    </div>
+    <div id="quizScreen" style="display:none"><div id="questionArea"></div></div>
+    <div id="resultsScreen" style="display:none"><div class="results-card" id="resultsCard"></div></div>
+  </div>
+
+  <!-- ═══ GUIDE TAB (includes study plan) ═══ -->
+  <div id="tab-guide" style="display:none">
+
+    <div class="guide-intro">
+      <h2>📚 Guía Completa de Manejo</h2>
+      <div class="g-sub">Complete Arizona Driving Guide</div>
+      <p>Lee cada capítulo para aprender todo lo que necesitas saber antes de tomar el examen. Cada sección está en español con explicaciones en inglés para que aprendas ambos idiomas al mismo tiempo.</p>
+      <p style="margin-top:6px;font-size:12px;color:var(--muted);font-style:italic">Read each chapter to learn everything you need before taking the exam. Each section is in Spanish with English explanations so you learn both languages at the same time.</p>
+    </div>
+
+    <div class="plan-intro" style="margin-bottom:24px">
+      <h2>📅 Plan de Estudio de 7 Días</h2>
+      <div class="intro-en">7-Day Study Plan to Pass Your AZ Driver's Exam</div>
+      <p>Este plan está diseñado para prepararte para el examen de manejo de Arizona en una semana. Cada día cubre un tema diferente, con tareas concretas y términos clave para aprender.</p>
+      <p style="margin-top:8px;font-size:13px;color:var(--muted);font-style:italic">This plan is designed to prepare you for the Arizona driving exam in one week. Each day covers a different topic, with specific tasks and key terms to learn.</p>
+      <div class="plan-tip">
+        <strong>💡 Consejo:</strong> Marca cada tarea completada haciendo clic en la casilla. ¡Tu progreso se guarda aquí!<br>
+        <span style="font-style:italic;color:var(--muted)">Tip: Check off each completed task by clicking the box. Your progress is saved here!</span>
+      </div>
+    </div>
+
+    <div class="progress-section" id="planProgressSection">
+      <h3>Tu Progreso · Your Progress</h3>
+      <p id="planProgressText">Completa tareas para ver tu progreso. · Complete tasks to see your progress.</p>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="planProgressBar" style="width:0%"></div></div>
+      <div class="progress-count" id="planProgressCount">0 de 35 tareas completadas · 0 of 35 tasks completed</div>
+    </div>
+
+    <div id="dayCards" style="margin-bottom:36px"></div>
+
+    <div id="guideChapters"></div>
+  </div>
+
+  <!-- ═══ GLOSSARY TAB ═══ -->
+  <div id="tab-glossary" style="display:none">
+    <div class="glossary-intro">
+      <strong>Glosario de Términos de Manejo</strong> · <em>Driving Terms Glossary</em><br>
+      Aprende el vocabulario clave en español e inglés que necesitarás para el examen.
+      <em style="display:block;margin-top:4px;font-size:12px">Learn the key vocabulary in Spanish and English that you will need for the exam.</em>
+    </div>
+    <input class="glossary-search" type="text" placeholder="🔍 Buscar término · Search term..." oninput="filterGlossary(this.value)">
+    <div class="glossary-grid" id="glossaryGrid"></div>
+  </div>
+
+</div><!-- /container -->
+</div><!-- /appScreen -->
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+//  7-DAY STUDY PLAN DATA
+// ═══════════════════════════════════════════════════════════════
+const STUDY_PLAN = [
+  {
+    day: 1,
+    color: "#c0392b",
+    emoji: "🚦",
+    titleEs: "Señales, Semáforos y Marcas de la Vía",
+    titleEn: "Signs, Signals & Road Markings",
+    goalEs: "Aprender el significado de las formas, colores y marcas que encontrarás en la carretera.",
+    goalEn: "Learn the meaning of the shapes, colors, and markings you will encounter on the road.",
+    tasks: [
+      { es:"Lee la sección de señales en el manual de Arizona (páginas 1–15 aprox.)", en:"Read the signs section in the Arizona manual (approx. pages 1–15)", time:"30 min" },
+      { es:"Memoriza los 8 colores de señales: rojo, amarillo, naranja, verde, azul, marrón, blanco y negro", en:"Memorize the 8 sign colors: red, yellow, orange, green, blue, brown, white, and black", time:"15 min" },
+      { es:"Memoriza las formas clave: octágono (ALTO), pentágono (escuela), círculo (tren), rombo (peligro), banderín (no rebasar)", en:"Memorize key shapes: octagon (STOP), pentagon (school), circle (railroad), diamond (warning), pennant (no passing)", time:"15 min" },
+      { es:"Aprende el significado de los bordillos pintados: rojo, amarillo y blanco", en:"Learn painted curb meanings: red, yellow, and white", time:"10 min" },
+      { es:"Practica 10 preguntas de Señales en la pestaña Práctica", en:"Practice 10 Questions on Signs in the Practice tab", time:"15 min" },
+    ],
+    terms: [
+      { es:"Señal de alto", en:"Stop sign" },
+      { es:"Semáforo", en:"Traffic light" },
+      { es:"Zona de no rebasar", en:"No passing zone" },
+      { es:"Cruce ferroviario", en:"Railroad crossing" },
+      { es:"Señal de precaución", en:"Warning sign" },
+    ]
+  },
+  {
+    day: 2,
+    color: "#e67e22",
+    emoji: "📋",
+    titleEs: "Reglas de Tránsito y Límites de Velocidad",
+    titleEn: "Traffic Rules & Speed Limits",
+    goalEs: "Dominar los límites de velocidad, reglas de prioridad y normas de rebase.",
+    goalEn: "Master speed limits, right-of-way rules, and passing regulations.",
+    tasks: [
+      { es:"Memoriza los límites clave: 15 mph (zona escolar), 25 mph (residencial), 55 mph (carretera sin señal), 65 mph (autopista designada), 75 mph (autopista rural)", en:"Memorize key limits: 15 mph (school zone), 25 mph (residential), 55 mph (open highway), 65 mph (designated highway), 75 mph (rural freeway)", time:"20 min" },
+      { es:"Aprende las reglas de derecho de paso en intersecciones, rotondas y cruces en T", en:"Learn right-of-way rules at intersections, roundabouts, and T-intersections", time:"20 min" },
+      { es:"Estudia cuándo SÍ y cuándo NO puedes rebasar un vehículo", en:"Study when you CAN and CANNOT pass another vehicle", time:"15 min" },
+      { es:"Aprende las reglas del autobús escolar: cuándo parar y cuándo no es necesario", en:"Learn school bus rules: when to stop and when it's not required", time:"10 min" },
+      { es:"Practica 10 preguntas de Reglas de Tránsito en la pestaña Práctica", en:"Practice 10 Questions on Rules of Road in the Practice tab", time:"15 min" },
+    ],
+    terms: [
+      { es:"Derecho de paso", en:"Right of way" },
+      { es:"Límite de velocidad", en:"Speed limit" },
+      { es:"Zona escolar", en:"School zone" },
+      { es:"Rotonda", en:"Roundabout" },
+      { es:"Rebasar / Adelantar", en:"Passing / Overtaking" },
+    ]
+  },
+  {
+    day: 3,
+    color: "#1a7a4a",
+    emoji: "🛡️",
+    titleEs: "Manejo Seguro y Dispositivos Móviles",
+    titleEn: "Safe Driving & Mobile Devices",
+    goalEs: "Entender las distancias de seguimiento, puntos ciegos y las leyes de teléfonos al manejar.",
+    goalEn: "Understand following distances, blind spots, and Arizona's cell phone driving laws.",
+    tasks: [
+      { es:"Aprende la regla de los 4 segundos de distancia de seguimiento y cómo ajustarla en mal clima", en:"Learn the 4-second following distance rule and how to adjust it in bad weather", time:"15 min" },
+      { es:"Estudia la ley de Arizona sobre dispositivos inalámbricos: qué está permitido y qué no", en:"Study Arizona's wireless device law: what is allowed and what is not", time:"15 min" },
+      { es:"Aprende sobre puntos ciegos y cómo evitar manejar en el punto ciego de otros", en:"Learn about blind spots and how to avoid driving in others' blind spots", time:"10 min" },
+      { es:"Estudia las reglas de seguridad para niños: asiento delantero y bolsas de aire", en:"Study child safety rules: front seat and airbags", time:"10 min" },
+      { es:"Practica 10 preguntas de Manejo Seguro en la pestaña Práctica", en:"Practice 10 Questions on Safe Driving in the Practice tab", time:"15 min" },
+    ],
+    terms: [
+      { es:"Distancia de seguimiento", en:"Following distance" },
+      { es:"Punto ciego", en:"Blind spot" },
+      { es:"Dispositivo inalámbrico", en:"Wireless device" },
+      { es:"Modo manos libres", en:"Hands-free mode" },
+      { es:"Manejo defensivo", en:"Defensive driving" },
+    ]
+  },
+  {
+    day: 4,
+    color: "#1a4a7a",
+    emoji: "🚨",
+    titleEs: "Emergencias y Vehículos de Emergencia",
+    titleEn: "Emergencies & Emergency Vehicles",
+    goalEs: "Saber exactamente qué hacer cuando hay vehículos de emergencia o situaciones peligrosas en la carretera.",
+    goalEn: "Know exactly what to do when there are emergency vehicles or dangerous situations on the road.",
+    tasks: [
+      { es:"Aprende la Ley de Ceder el Paso (Move Over Law): qué vehículos cubre y qué debes hacer", en:"Learn the Move Over Law: which vehicles it covers and what you must do", time:"15 min" },
+      { es:"Memoriza las distancias mínimas: 500 pies detrás de bomberos, 300 pies detrás de policía", en:"Memorize minimum distances: 500 feet behind fire trucks, 300 feet behind police", time:"10 min" },
+      { es:"Aprende qué hacer si tu vehículo se descompone en las vías del tren o en la autopista", en:"Learn what to do if your vehicle stalls on railroad tracks or on the freeway", time:"10 min" },
+      { es:"Estudia las consecuencias de pasarse un semáforo en rojo: multas y suspensiones", en:"Study the consequences of running a red light: fines and suspensions", time:"10 min" },
+      { es:"Practica 10 preguntas de Emergencias en la pestaña Práctica", en:"Practice 10 Questions on Emergencies in the Practice tab", time:"15 min" },
+    ],
+    terms: [
+      { es:"Ley de Ceder el Paso", en:"Move Over Law" },
+      { es:"Vehículo de emergencia", en:"Emergency vehicle" },
+      { es:"Luces de emergencia", en:"Hazard / Emergency flashers" },
+      { es:"Suspensión de licencia", en:"License suspension" },
+      { es:"Escuela de Supervivencia de Tráfico", en:"Traffic Survival School" },
+    ]
+  },
+  {
+    day: 5,
+    color: "#7d3c98",
+    emoji: "🚲",
+    titleEs: "Compartir la Vía y Estacionamiento",
+    titleEn: "Sharing the Road & Parking",
+    goalEs: "Conocer las reglas para ciclistas, motocicletas, camiones grandes y cómo estacionarse correctamente en cuestas.",
+    goalEn: "Know the rules for cyclists, motorcycles, large trucks, and how to park correctly on hills.",
+    tasks: [
+      { es:"Aprende los 3 pies de espacio requeridos al pasar ciclistas y por qué no debes tocar el claxon", en:"Learn the 3-foot clearance required when passing cyclists and why not to honk", time:"10 min" },
+      { es:"Estudia las condiciones para el filtrado de carriles de motocicletas (lane filtering)", en:"Study the conditions for motorcycle lane filtering", time:"10 min" },
+      { es:"Aprende las 4 reglas de estacionamiento en cuesta: cuesta abajo con bordillo, cuesta arriba con bordillo, cuesta abajo sin bordillo, cuesta arriba sin bordillo", en:"Learn the 4 hill parking rules: downhill with curb, uphill with curb, downhill no curb, uphill no curb", time:"15 min" },
+      { es:"Memoriza las distancias de no estacionamiento: 15 pies de hidrante, 50 pies de cruce de tren, 20 pies de cruce peatonal", en:"Memorize no-parking distances: 15 ft from hydrant, 50 ft from railroad, 20 ft from crosswalk", time:"10 min" },
+      { es:"Practica 10 preguntas de Compartir la Vía y Estacionamiento en la pestaña Práctica", en:"Practice 10 Questions on Sharing the Road and Parking in the Practice tab", time:"15 min" },
+    ],
+    terms: [
+      { es:"Carril bici", en:"Bike lane" },
+      { es:"Filtrado de carriles", en:"Lane filtering" },
+      { es:"Vehículo de movimiento lento", en:"Slow-moving vehicle" },
+      { es:"Freno de mano", en:"Parking brake" },
+      { es:"Hidrante contra incendios", en:"Fire hydrant" },
+    ]
+  },
+  {
+    day: 6,
+    color: "#c9820a",
+    emoji: "🪪",
+    titleEs: "Licencias, Seguros y Requisitos Legales",
+    titleEn: "Licenses, Insurance & Legal Requirements",
+    goalEs: "Entender los tipos de licencias en Arizona, requisitos de edad y obligaciones del conductor.",
+    goalEn: "Understand Arizona license types, age requirements, and driver obligations.",
+    tasks: [
+      { es:"Aprende la licencia Clase G: edad mínima (16 años), requisitos del permiso de aprendizaje (6 meses), horas supervisadas (30 horas / 10 de noche)", en:"Learn Class G license: minimum age (16), permit requirements (6 months), supervised hours (30 hrs / 10 at night)", time:"20 min" },
+      { es:"Memoriza los seguros mínimos requeridos: $25,000/$50,000/$15,000", en:"Memorize minimum required insurance: $25,000/$50,000/$15,000", time:"10 min" },
+      { es:"Aprende los plazos importantes: 10 días para cambio de domicilio, 15 días para título del vehículo", en:"Learn important deadlines: 10 days for address change, 15 days for vehicle title", time:"10 min" },
+      { es:"Estudia las restricciones de la licencia graduada: no manejar entre medianoche y 5 AM, máximo 1 pasajero menor de 18 años", en:"Study graduated license restrictions: no driving midnight–5 AM, max 1 passenger under 18", time:"10 min" },
+      { es:"Practica 10 preguntas de Licencias en la pestaña Práctica", en:"Practice 10 Questions on Licensing in the Practice tab", time:"15 min" },
+    ],
+    terms: [
+      { es:"Licencia graduada Clase G", en:"Class G graduated license" },
+      { es:"Permiso de aprendizaje", en:"Instruction permit" },
+      { es:"Seguro de responsabilidad civil", en:"Liability insurance" },
+      { es:"Título del vehículo", en:"Vehicle title" },
+      { es:"Travel ID / REAL ID", en:"Travel ID / REAL ID" },
+    ]
+  },
+  {
+    day: 7,
+    color: "#c0392b",
+    emoji: "🎯",
+    titleEs: "Repaso General y Simulacro de Examen",
+    titleEn: "Full Review & Practice Exam Simulation",
+    goalEs: "Repasar todos los temas y hacer un simulacro completo del examen para medir tu preparación.",
+    goalEn: "Review all topics and take a full practice exam simulation to measure your readiness.",
+    tasks: [
+      { es:"Repasa el Glosario completo — enfócate en los términos que no recuerdas bien", en:"Review the full Glossary — focus on terms you don't remember well", time:"20 min" },
+      { es:"Haz un examen de práctica de 30 preguntas con 'Todos los Temas' en la pestaña Práctica", en:"Take a 30-question practice test with 'All Topics' in the Practice tab", time:"30 min" },
+      { es:"Si sacas menos del 80%, identifica cuáles temas fallaste y repásalos en el manual", en:"If you score below 80%, identify which topics you missed and review them in the manual", time:"20 min" },
+      { es:"Repite el examen con los temas donde tuviste más errores (opción de tema específico)", en:"Repeat the exam with the topics where you made the most mistakes (specific topic option)", time:"20 min" },
+      { es:"Descansa bien la noche anterior al examen. ¡Confía en tu preparación!", en:"Rest well the night before the exam. Trust in your preparation!", time:"— noche" },
+    ],
+    terms: [
+      { es:"Examen de reglas de tránsito", en:"Traffic rules exam" },
+      { es:"Puntaje mínimo para aprobar", en:"Minimum passing score (80%)" },
+      { es:"MVD (Motor Vehicle Division)", en:"MVD — Arizona Motor Vehicle Division" },
+      { es:"Prueba de visión", en:"Vision test" },
+      { es:"Identificación requerida", en:"Required identification" },
+    ]
+  }
+];
+
+// ═══════════════════════════════════════════════════════════════
+//  GLOSSARY DATA
+// ═══════════════════════════════════════════════════════════════
+const GLOSSARY = [
+  { es:"Semáforo", en:"Traffic light / Signal", note:"La luz roja = stop, amarilla = precaución, verde = siga" },
+  { es:"Señal de alto", en:"Stop sign", note:"Forma de octágono, color rojo" },
+  { es:"Derecho de paso", en:"Right of way", note:"Quién tiene prioridad de pasar primero" },
+  { es:"Carril", en:"Lane", note:"Cada división de una carretera" },
+  { es:"Velocidad máxima", en:"Speed limit", note:"La velocidad máxima permitida en esa zona" },
+  { es:"Estacionamiento", en:"Parking", note:"Lugar donde se deja el vehículo" },
+  { es:"Zona escolar", en:"School zone", note:"Límite de velocidad: 15 mph cuando hay niños" },
+  { es:"Intersección", en:"Intersection", note:"Donde dos o más calles se cruzan" },
+  { es:"Carretera dividida", en:"Divided highway", note:"Carretera con barrera física en el centro" },
+  { es:"Rombo amarillo", en:"Yellow diamond sign", note:"Señal de advertencia de peligro adelante" },
+  { es:"Octágono rojo", en:"Red octagon", note:"Forma exclusiva de la señal de ALTO" },
+  { es:"Pentágono", en:"Pentagon sign", note:"Forma de señal de zona escolar (5 lados)" },
+  { es:"Círculo", en:"Circle sign", note:"Forma exclusiva de señal de ferrocarril" },
+  { es:"Línea amarilla continua", en:"Solid yellow line", note:"Prohibido rebasar" },
+  { es:"Línea amarilla discontinua", en:"Broken yellow line", note:"Se puede rebasar cuando es seguro" },
+  { es:"Carril de alta ocupación (HOV)", en:"HOV / Carpool lane", note:"Requiere al menos 2 personas en el vehículo" },
+  { es:"Distancia de seguimiento", en:"Following distance", note:"Mínimo 4 segundos entre tu vehículo y el de adelante" },
+  { es:"Punto ciego", en:"Blind spot", note:"Área no visible en los espejos" },
+  { es:"Licencia graduada", en:"Graduated license (Class G)", note:"Para conductores de 16 a menores de 18 años" },
+  { es:"Permiso de aprendizaje", en:"Instruction permit", note:"Edad mínima: 15 años y 6 meses" },
+  { es:"Vehículo de emergencia", en:"Emergency vehicle", note:"Ambulancias, bomberos, policía" },
+  { es:"Ley de Ceder el Paso", en:"Move Over Law", note:"Cambiar de carril o reducir velocidad para vehículos en la orilla" },
+  { es:"Cruce de ferrocarril", en:"Railroad crossing", note:"Detenerse a mínimo 15 pies de los rieles cuando las señales están activas" },
+  { es:"Zona de construcción", en:"Work zone / Construction zone", note:"Multas dobles; señales anaranjadas" },
+  { es:"Filtrado de carriles", en:"Lane filtering", note:"Motocicletas pasando entre vehículos detenidos (legal bajo condiciones)" },
+  { es:"Vehículo de movimiento lento", en:"Slow-moving vehicle", note:"Triángulo naranja; máximo 25 mph" },
+  { es:"Registro del vehículo", en:"Vehicle registration", note:"Documento que prueba que el auto está registrado" },
+  { es:"Seguro de auto", en:"Car insurance", note:"Mínimo: $25,000/$50,000/$15,000 en Arizona" },
+  { es:"Título del vehículo", en:"Vehicle title", note:"Documento de propiedad; debe tramitarse en 15 días" },
+  { es:"Travel ID / REAL ID", en:"Travel ID / REAL ID", note:"Cuesta $25; necesario para abordar aviones domésticos" },
+  { es:"Multa", en:"Fine / Ticket", note:"Penalización económica por una infracción" },
+  { es:"Suspensión de licencia", en:"License suspension", note:"Tu licencia es retirada temporalmente" },
+  { es:"Rotonda", en:"Roundabout", note:"Intersección circular; ceder el paso a quien ya está adentro; 15-20 mph" },
+  { es:"Rebasar / Adelantar", en:"Passing / Overtaking", note:"Pasar a un vehículo más lento usando el carril izquierdo" },
+  { es:"Vuelta en U", en:"U-turn", note:"Giro completo de 180°; legal cuando es seguro y no hay señal que lo prohíba" },
+  { es:"Bordillo pintado", en:"Painted curb", note:"Rojo=no parar; Amarillo=cargar/descargar; Blanco=pasajeros" },
+  { es:"Señal de no adelantar", en:"No passing zone sign", note:"Forma de banderín; siempre a la izquierda" },
+  { es:"Freno de mano", en:"Parking brake", note:"Requerido al estacionar en cuestas" },
+  { es:"Luces de emergencia", en:"Hazard / Emergency flashers", note:"Usar cuando el vehículo está detenido en la vía" },
+  { es:"Manejo defensivo", en:"Defensive driving", note:"Estar siempre consciente de las condiciones y planificar con anticipación" },
+];
+
+// ═══════════════════════════════════════════════════════════════
+//  QUESTION BANK
+// ═══════════════════════════════════════════════════════════════
+const QUESTION_BANK = [
+  // SIGNS
+  { q:{es:"¿Qué significa una luz de tráfico ROJA intermitente?",en:"What does a flashing RED traffic light mean?"}, type:"multiple", options:[{es:"Disminuir velocidad y continuar con precaución",en:"Slow down and proceed"},{es:"Detenerse completamente, luego avanzar cuando sea seguro",en:"Stop completely, then proceed when safe"},{es:"Ceder el paso al tráfico",en:"Yield to oncoming traffic"},{es:"La luz está a punto de ponerse verde",en:"Light is about to turn green"}], correctIndex:1, difficulty:"easy", topic:"Señales", category:"signs", expEs:"Una luz roja intermitente tiene el mismo significado que una señal de ALTO.", expEn:"A flashing red light means the same as a stop sign." },
+  { q:{es:"¿Qué significa una luz de tráfico AMARILLA intermitente?",en:"What does a flashing YELLOW traffic light mean?"}, type:"multiple", options:[{es:"Detenerse y esperar",en:"Stop and wait"},{es:"Continuar sin reducir velocidad",en:"Proceed without slowing"},{es:"Disminuir velocidad y continuar con precaución",en:"Slow down and proceed with caution"},{es:"Ceder el paso solo a peatones",en:"Yield to pedestrians only"}], correctIndex:2, difficulty:"easy", topic:"Señales", category:"signs", expEs:"Una luz amarilla intermitente significa disminuir velocidad y continuar con precaución.", expEn:"A flashing yellow means slow down and proceed with caution. No need to stop." },
+  { q:{es:"¿Qué forma tiene la señal de advertencia de ferrocarril?",en:"What shape is a railroad warning sign?"}, type:"multiple", options:[{es:"Octágono",en:"Octagon"},{es:"Rombo",en:"Diamond"},{es:"Círculo",en:"Circle"},{es:"Triángulo",en:"Triangle"}], correctIndex:2, difficulty:"medium", topic:"Señales", category:"signs", expEs:"Las señales de ferrocarril son circulares. Esta forma única ayuda a reconocerlas rápidamente.", expEn:"Railroad warning signs are circular. This unique shape helps drivers identify them quickly." },
+  { q:{es:"¿Qué forma tiene la señal de cruce escolar?",en:"What shape is a school crossing sign?"}, type:"multiple", options:[{es:"Rombo",en:"Diamond"},{es:"Rectángulo",en:"Rectangle"},{es:"Pentágono (5 lados)",en:"Pentagon (5-sided)"},{es:"Octágono",en:"Octagon"}], correctIndex:2, difficulty:"medium", topic:"Señales", category:"signs", expEs:"Las señales de cruce escolar tienen forma de pentágono (5 lados).", expEn:"School crossing signs are pentagon-shaped (5 sides)." },
+  { q:{es:"Una señal en forma de banderín indica:",en:"A pennant-shaped sign indicates:"}, type:"multiple", options:[{es:"Zona escolar adelante",en:"School zone ahead"},{es:"Zona de no rebasar",en:"No passing zone"},{es:"Cruce de ferrocarril",en:"Railroad crossing"},{es:"Ceder el paso adelante",en:"Yield ahead"}], correctIndex:1, difficulty:"medium", topic:"Señales", category:"signs", expEs:"La forma de banderín se usa exclusivamente para las Zonas de No Rebasar, siempre a la izquierda.", expEn:"The pennant shape is exclusively used for No Passing Zone signs, always on the left side." },
+  { q:{es:"¿Qué significa una flecha ROJA en el semáforo?",en:"What does a RED ARROW signal mean?"}, type:"multiple", options:[{es:"Puede girar con cuidado",en:"You may turn carefully"},{es:"NO debe girar en la dirección de la flecha",en:"You must NOT turn in the direction of the arrow"},{es:"Ceder el paso antes de girar",en:"Yield before turning"},{es:"Girar solo si no hay peatones",en:"Turn only if pedestrians are clear"}], correctIndex:1, difficulty:"easy", topic:"Señales", category:"signs", expEs:"Una flecha roja significa que NO puede girar en esa dirección. Espere una señal verde.", expEn:"A red arrow means you may NOT turn in that direction. Wait for a green signal." },
+  { q:{es:"Si un semáforo está completamente apagado, usted debe:",en:"If a traffic signal is completely inoperative, you should:"}, type:"multiple", options:[{es:"Continuar sin detenerse",en:"Proceed without stopping"},{es:"Tratarlo como un alto de 4 vías",en:"Treat it as a 4-way stop"},{es:"Ceder el paso a todo el tráfico",en:"Yield to all traffic"},{es:"Acelerar para cruzar",en:"Speed up to cross"}], correctIndex:1, difficulty:"medium", topic:"Señales", category:"signs", expEs:"Un semáforo apagado se trata como un alto de 4 vías.", expEn:"An inoperative signal is treated as a 4-way stop." },
+  { q:{es:"¿Qué indica un bordillo pintado de ROJO?",en:"What does a RED painted curb indicate?"}, type:"multiple", options:[{es:"Sin estacionamiento entre 7am–6pm",en:"No parking 7am–6pm"},{es:"Detenerse solo en emergencias",en:"Stop only in emergencies"},{es:"Prohibido detenerse, pararse o estacionarse en cualquier momento",en:"No stopping, standing, or parking at any time"},{es:"Estacionamiento máximo 15 minutos",en:"Parking limited to 15 minutes"}], correctIndex:2, difficulty:"easy", topic:"Señales", category:"signs", expEs:"Un bordillo rojo significa absolutamente ninguna parada, permanencia o estacionamiento.", expEn:"A red curb means absolutely no stopping, standing, or parking at any time." },
+  { q:{es:"¿Qué indica un bordillo pintado de BLANCO?",en:"What does a WHITE painted curb indicate?"}, type:"multiple", options:[{es:"Prohibido detenerse",en:"No stopping"},{es:"Detenerse solo para subir o bajar pasajeros",en:"Stop only to pick up or drop off passengers"},{es:"Detenerse para cargar/descargar, quedarse en el vehículo",en:"Stop to load/unload, stay with vehicle"},{es:"Sin estacionamiento en ciertos horarios",en:"No parking at certain hours"}], correctIndex:1, difficulty:"medium", topic:"Señales", category:"signs", expEs:"Un bordillo blanco significa que puede detenerse solo el tiempo suficiente para subir o bajar pasajeros.", expEn:"A white curb means you may stop only long enough to pick up or drop off passengers." },
+  { q:{es:"Las líneas amarillas dobles continuas significan:",en:"Double solid yellow lines mean:"}, type:"multiple", options:[{es:"Se permite rebasar en ambas direcciones",en:"Passing permitted both directions"},{es:"Prohibido rebasar en ambas direcciones; solo se pueden cruzar para girar a la izquierda",en:"No passing either direction; may only cross to turn left"},{es:"Se puede rebasar cuando sea seguro",en:"Passing permitted when safe"},{es:"Puede usar el carril para girar",en:"May use lane to turn"}], correctIndex:1, difficulty:"medium", topic:"Señales", category:"signs", expEs:"Las líneas amarillas dobles continuas prohíben rebasar en ambas direcciones.", expEn:"Double solid yellow lines prohibit passing in either direction." },
+  { q:{es:"Las señales anaranjadas en una zona de construcción:",en:"Orange signs in a construction zone:"}, type:"multiple", options:[{es:"Son solo de advertencia",en:"Are warning only"},{es:"Deben ser obedecidas por todos los conductores",en:"Must be obeyed by all drivers"},{es:"Informan sobre servicios adelante",en:"Inform about services ahead"},{es:"Solo aplican a camiones",en:"Only apply to trucks"}], correctIndex:1, difficulty:"easy", topic:"Señales", category:"signs", expEs:"Las señales anaranjadas en zonas de obras deben ser obedecidas por todos los conductores.", expEn:"Orange signs in work/construction zones must be obeyed by all drivers." },
+  { q:{es:"Verdadero o Falso: Puede girar a la derecha en luz roja después de una parada completa, a menos que una señal lo prohíba.",en:"True or False: You may turn right on red after a complete stop, unless a sign prohibits it."}, type:"truefalse", options:[{es:"Verdadero",en:"True"},{es:"Falso",en:"False"}], correctIndex:0, difficulty:"easy", topic:"Señales", category:"signs", expEs:"En Arizona, puede girar a la derecha en luz roja después de una parada completa, si no hay señal que lo prohíba.", expEn:"In Arizona, right turn on red is permitted after a full stop, if no sign prohibits it." },
+  { q:{es:"Verdadero o Falso: Una línea blanca continua entre carriles significa que puede cambiar de carril libremente.",en:"True or False: A solid white line means you may change lanes freely."}, type:"truefalse", options:[{es:"Verdadero",en:"True"},{es:"Falso",en:"False"}], correctIndex:1, difficulty:"medium", topic:"Señales", category:"signs", expEs:"Las líneas blancas continuas desalientan los cambios de carril, especialmente cerca de intersecciones.", expEn:"Solid white lines discourage lane changes, especially near intersections." },
+
+  // RULES
+  { q:{es:"¿Cuál es el límite de velocidad en una zona escolar cuando hay niños presentes?",en:"What is the speed limit in a school zone when children are present?"}, type:"multiple", options:[{es:"10 mph",en:"10 mph"},{es:"15 mph",en:"15 mph"},{es:"20 mph",en:"20 mph"},{es:"25 mph",en:"25 mph"}], correctIndex:1, difficulty:"easy", topic:"Reglas", category:"rules", expEs:"La velocidad máxima en una zona escolar es 15 mph.", expEn:"The maximum speed in a school zone is 15 mph." },
+  { q:{es:"¿Cuál es el límite de velocidad predeterminado en zonas residenciales sin señalización?",en:"What is the default speed limit in a residential district when not posted?"}, type:"multiple", options:[{es:"15 mph",en:"15 mph"},{es:"25 mph",en:"25 mph"},{es:"35 mph",en:"35 mph"},{es:"45 mph",en:"45 mph"}], correctIndex:1, difficulty:"medium", topic:"Reglas", category:"rules", expEs:"Cuando no hay señal en zonas residenciales o comerciales, el límite es 25 mph.", expEn:"When no speed limit is posted in residential or business districts, the limit is 25 mph." },
+  { q:{es:"¿Cuál es el límite de velocidad en carreteras abiertas sin señalización?",en:"What is the default speed limit on open highways when not posted?"}, type:"multiple", options:[{es:"45 mph",en:"45 mph"},{es:"55 mph",en:"55 mph"},{es:"65 mph",en:"65 mph"},{es:"70 mph",en:"70 mph"}], correctIndex:1, difficulty:"medium", topic:"Reglas", category:"rules", expEs:"En carreteras abiertas sin límite publicado, el límite es 55 mph.", expEn:"On open highways with no posted limit, the speed limit is 55 mph." },
+  { q:{es:"Las multas por exceso de velocidad en zonas de construcción son:",en:"Speed fines in work zones are:"}, type:"multiple", options:[{es:"Iguales que en zonas normales",en:"Same as regular zones"},{es:"Dobles",en:"Doubled"},{es:"Triples",en:"Tripled"},{es:"Solo suspensión de licencia",en:"License suspension only"}], correctIndex:1, difficulty:"medium", topic:"Reglas", category:"rules", expEs:"Las multas en zonas de construcción se duplican bajo la ley de Arizona.", expEn:"Fines in construction zones are doubled under Arizona law." },
+  { q:{es:"¿Cuándo debe detenerse para un autobús escolar?",en:"When must you stop for a school bus?"}, type:"multiple", options:[{es:"Solo cuando viaja en la misma dirección",en:"Only when traveling same direction"},{es:"Solo en carreteras de dos carriles",en:"Only on two-lane roads"},{es:"Independientemente de la dirección, excepto en autopista dividida con barrera física",en:"Regardless of direction, except on divided highway with physical barrier"},{es:"Solo cuando las luces parpadean y está a menos de 50 pies",en:"Only when lights flash and within 50 feet"}], correctIndex:2, difficulty:"medium", topic:"Reglas", category:"rules", expEs:"Debe detenerse sin importar su dirección. La única excepción es autopista dividida con barrera física.", expEn:"You must stop regardless of direction. The exception is a divided highway with a physical barrier." },
+  { q:{es:"¿A qué distancia de un cruce de ferrocarril debe detenerse cuando las señales están activas?",en:"How far from a railroad crossing must you stop when signals are active?"}, type:"multiple", options:[{es:"Al menos 5 pies",en:"At least 5 feet"},{es:"Al menos 10 pies",en:"At least 10 feet"},{es:"Al menos 15 pies",en:"At least 15 feet"},{es:"Al menos 25 pies",en:"At least 25 feet"}], correctIndex:2, difficulty:"medium", topic:"Reglas", category:"rules", expEs:"Debe detenerse al menos a 15 pies del riel más cercano cuando las señales están activas.", expEn:"You must stop at least 15 feet from the nearest rail when signals are active." },
+  { q:{es:"¿Con cuánta anticipación debe señalar un giro?",en:"How far in advance must you signal a turn?"}, type:"multiple", options:[{es:"50 pies",en:"50 feet"},{es:"100 pies",en:"100 feet"},{es:"150 pies",en:"150 feet"},{es:"200 pies",en:"200 feet"}], correctIndex:1, difficulty:"medium", topic:"Reglas", category:"rules", expEs:"La ley de Arizona requiere señalar al menos 100 pies antes de girar.", expEn:"Arizona law requires signaling at least 100 feet before turning." },
+  { q:{es:"Las autopistas rurales en Arizona tienen un límite de velocidad predeterminado de:",en:"Rural freeways in Arizona have a default speed limit of:"}, type:"multiple", options:[{es:"65 mph",en:"65 mph"},{es:"70 mph",en:"70 mph"},{es:"75 mph",en:"75 mph"},{es:"80 mph",en:"80 mph"}], correctIndex:2, difficulty:"medium", topic:"Reglas", category:"rules", expEs:"Las autopistas rurales en Arizona tienen un límite de 75 mph cuando no está señalizado.", expEn:"Rural freeways in Arizona have a speed limit of 75 mph when not otherwise posted." },
+  { q:{es:"Verdadero o Falso: En una rotonda, debe ceder el paso a los vehículos que ya están dentro.",en:"True or False: At a roundabout, you must yield to vehicles already inside."}, type:"truefalse", options:[{es:"Verdadero",en:"True"},{es:"Falso",en:"False"}], correctIndex:0, difficulty:"easy", topic:"Reglas", category:"rules", expEs:"Al entrar a una rotonda, debe ceder el paso a los vehículos que ya circulan dentro.", expEn:"When entering a roundabout, yield to vehicles already circulating inside." },
+  { q:{es:"Verdadero o Falso: Las multas en zonas de construcción son triples.",en:"True or False: Fines in construction zones are tripled."}, type:"truefalse", options:[{es:"Verdadero",en:"True"},{es:"Falso",en:"False"}], correctIndex:1, difficulty:"medium", topic:"Reglas", category:"rules", expEs:"No son triples — las multas en zonas de construcción se DUPLICAN bajo la ley de Arizona.", expEn:"Not tripled — fines in construction zones are DOUBLED under Arizona law." },
+  { q:{es:"Verdadero o Falso: Puede rebasar a otro vehículo manejando fuera de la parte pavimentada de la carretera.",en:"True or False: You may pass another vehicle by driving off the paved portion of the road."}, type:"truefalse", options:[{es:"Verdadero",en:"True"},{es:"Falso",en:"False"}], correctIndex:1, difficulty:"easy", topic:"Reglas", category:"rules", expEs:"Nunca debe rebasar manejando fuera de la parte pavimentada. Esto es ilegal y peligroso.", expEn:"You must NEVER pass by driving off the paved portion of the roadway. This is illegal and dangerous." },
+
+  // SAFETY
+  { q:{es:"La distancia de seguimiento mínima recomendada en condiciones normales es:",en:"The minimum recommended following distance in normal conditions is:"}, type:"multiple", options:[{es:"1–2 segundos",en:"1–2 seconds"},{es:"2–3 segundos",en:"2–3 seconds"},{es:"Al menos 4 segundos",en:"At least 4 seconds"},{es:"6–8 segundos",en:"6–8 seconds"}], correctIndex:2, difficulty:"medium", topic:"Manejo Seguro", category:"safety", expEs:"El manual de Arizona recomienda una distancia mínima de 4 segundos en condiciones normales.", expEn:"Arizona's manual recommends a minimum 4-second following distance in normal conditions." },
+  { q:{es:"La ley de Arizona sobre dispositivos inalámbricos al manejar establece:",en:"Arizona law regarding wireless devices while driving states:"}, type:"multiple", options:[{es:"Los dispositivos pueden usarse en cualquier momento",en:"Devices may be used any time"},{es:"Los dispositivos solo se permiten en modo manos libres o voz a texto",en:"Devices only allowed in hands-free or voice-to-text mode"},{es:"Los mensajes de texto están permitidos en semáforos en rojo",en:"Texting is permitted at red lights"},{es:"Se requieren audífonos para llamadas",en:"Earbuds required for calls"}], correctIndex:1, difficulty:"easy", topic:"Manejo Seguro", category:"safety", expEs:"La ley de Arizona PROHÍBE sostener un dispositivo inalámbrico mientras maneja. Solo se permite el modo manos libres o voz a texto.", expEn:"Arizona law PROHIBITS holding a wireless device while driving. Only hands-free or voice-to-text mode is allowed." },
+  { q:{es:"Los puntos ciegos son:",en:"Blind spots are:"}, type:"multiple", options:[{es:"Áreas visibles solo en el espejo retrovisor",en:"Areas visible only in rearview mirror"},{es:"Áreas a los lados no visibles en los espejos",en:"Areas on sides not visible in mirrors"},{es:"El área directamente detrás del vehículo",en:"Area directly behind the vehicle"},{es:"Solo presentes de noche",en:"Only present at night"}], correctIndex:1, difficulty:"easy", topic:"Manejo Seguro", category:"safety", expEs:"Los puntos ciegos son áreas a los lados que no se pueden ver en los espejos.", expEn:"Blind spots are areas on the left and right sides not visible in mirrors." },
+  { q:{es:"En condiciones climáticas adversas, usted debe:",en:"In bad weather conditions, you should:"}, type:"multiple", options:[{es:"Mantener su velocidad normal",en:"Maintain normal speed"},{es:"Solo reducir la velocidad",en:"Only reduce speed"},{es:"Duplicar la distancia de seguimiento y reducir la velocidad",en:"Double following distance and reduce speed"},{es:"Encender las luces de emergencia y mantener la velocidad",en:"Turn on hazard lights and maintain speed"}], correctIndex:2, difficulty:"medium", topic:"Manejo Seguro", category:"safety", expEs:"En mal clima, debe duplicar la distancia de seguimiento Y reducir la velocidad.", expEn:"In bad weather, double your following distance AND reduce speed." },
+  { q:{es:"Los niños menores de qué edad NUNCA deben ir en el asiento delantero?",en:"Children under what age should NEVER ride in the front seat?"}, type:"multiple", options:[{es:"8 años",en:"8"},{es:"10 años",en:"10"},{es:"12 años",en:"12"},{es:"14 años",en:"14"}], correctIndex:2, difficulty:"easy", topic:"Manejo Seguro", category:"safety", expEs:"Las bolsas de aire son peligrosas para niños menores de 12 años. NUNCA deben ir en el asiento delantero.", expEn:"Air bags are unsafe for children under 12. They should NEVER ride in the front seat." },
+  { q:{es:"Verdadero o Falso: Es legal ver videos en su teléfono mientras espera en un semáforo rojo en Arizona.",en:"True or False: It is legal to watch video on your phone stopped at a red light in Arizona."}, type:"truefalse", options:[{es:"Verdadero",en:"True"},{es:"Falso",en:"False"}], correctIndex:1, difficulty:"medium", topic:"Manejo Seguro", category:"safety", expEs:"La ley de Arizona prohíbe ver videos mientras maneja, incluso detenido en un semáforo rojo.", expEn:"Arizona law prohibits watching video while driving, even when stopped at red lights." },
+  { q:{es:"Verdadero o Falso: Puede usar un dispositivo inalámbrico para reportar una emergencia mientras maneja.",en:"True or False: You may use a wireless device to report an emergency while driving."}, type:"truefalse", options:[{es:"Verdadero",en:"True"},{es:"Falso",en:"False"}], correctIndex:0, difficulty:"medium", topic:"Manejo Seguro", category:"safety", expEs:"Una excepción a la ley de dispositivos inalámbricos permite usarlos para reportar una emergencia.", expEn:"An exception to the wireless device law allows using it to report an emergency." },
+
+  // LICENSING
+  { q:{es:"¿Cuál es la edad mínima para solicitar un permiso de aprendizaje en Arizona?",en:"What is the minimum age to apply for an instruction permit in Arizona?"}, type:"multiple", options:[{es:"14 años",en:"14"},{es:"15 años",en:"15"},{es:"15 años y 6 meses",en:"15 years 6 months"},{es:"16 años",en:"16"}], correctIndex:2, difficulty:"medium", topic:"Licencias", category:"license", expEs:"Los solicitantes deben tener al menos 15 años y 6 meses para obtener un permiso de aprendizaje.", expEn:"Applicants must be at least 15 years and 6 months old to obtain an instruction permit." },
+  { q:{es:"Una licencia Clase G se emite a conductores de:",en:"A Class G license is issued to drivers aged:"}, type:"multiple", options:[{es:"14–16 años",en:"14–16"},{es:"15–17 años",en:"15–17"},{es:"16 a menores de 18 años",en:"16 to under 18"},{es:"18–21 años",en:"18–21"}], correctIndex:2, difficulty:"medium", topic:"Licencias", category:"license", expEs:"La licencia Clase G se emite a conductores de 16 años pero menores de 18.", expEn:"The Class G graduated license is issued to drivers who are 16 but under 18." },
+  { q:{es:"Durante los primeros 6 meses de una licencia graduada, NO puede manejar entre:",en:"During the first 6 months of a graduated license, you may NOT drive between:"}, type:"multiple", options:[{es:"10 PM y 5 AM",en:"10 PM and 5 AM"},{es:"Medianoche y 5 AM",en:"Midnight and 5 AM"},{es:"11 PM y 6 AM",en:"11 PM and 6 AM"},{es:"10 PM y 6 AM",en:"10 PM and 6 AM"}], correctIndex:1, difficulty:"medium", topic:"Licencias", category:"license", expEs:"Los titulares de licencia graduada no pueden manejar entre medianoche y las 5:00 AM durante los primeros 6 meses.", expEn:"Graduated license holders may not drive between midnight and 5:00 AM during the first 6 months." },
+  { q:{es:"¿Cuánto tiempo debe tener su permiso de aprendizaje antes de la licencia graduada?",en:"How long must you hold an instruction permit before a graduated license?"}, type:"multiple", options:[{es:"3 meses",en:"3 months"},{es:"6 meses",en:"6 months"},{es:"9 meses",en:"9 months"},{es:"12 meses",en:"12 months"}], correctIndex:1, difficulty:"medium", topic:"Licencias", category:"license", expEs:"Debe tener su permiso de aprendizaje durante al menos 6 meses.", expEn:"You must hold your instruction permit for at least 6 months." },
+  { q:{es:"El seguro mínimo requerido en Arizona es:",en:"Arizona minimum vehicle insurance requires:"}, type:"multiple", options:[{es:"$10,000/$20,000/$5,000",en:"$10,000/$20,000/$5,000"},{es:"$25,000/$50,000/$15,000",en:"$25,000/$50,000/$15,000"},{es:"$50,000/$100,000/$25,000",en:"$50,000/$100,000/$25,000"},{es:"$15,000/$30,000/$10,000",en:"$15,000/$30,000/$10,000"}], correctIndex:1, difficulty:"hard", topic:"Licencias", category:"license", expEs:"Arizona requiere $25,000 por persona / $50,000 por 2 o más personas / $15,000 daños a la propiedad.", expEn:"Arizona requires $25,000 per person / $50,000 for 2+ persons / $15,000 property damage." },
+  { q:{es:"Una Travel ID (REAL ID) de Arizona cuesta:",en:"An Arizona Travel ID (REAL ID) costs:"}, type:"multiple", options:[{es:"$12",en:"$12"},{es:"$15",en:"$15"},{es:"$25",en:"$25"},{es:"$35",en:"$35"}], correctIndex:2, difficulty:"hard", topic:"Licencias", category:"license", expEs:"Una Travel ID cuesta $25 y es válida por 8 años. Se requiere para abordar vuelos domésticos.", expEn:"A Travel ID costs $25 and is valid for 8 years. Required for domestic flights." },
+  { q:{es:"Verdadero o Falso: Puede tener una tarjeta de ID y una licencia de manejo de Arizona al mismo tiempo.",en:"True or False: You can hold both an Arizona ID card and a driver license at the same time."}, type:"truefalse", options:[{es:"Verdadero",en:"True"},{es:"Falso",en:"False"}], correctIndex:1, difficulty:"medium", topic:"Licencias", category:"license", expEs:"La ley de Arizona prohíbe tener una tarjeta de ID y una licencia de manejo al mismo tiempo.", expEn:"Arizona law prohibits possessing both an ID card and a driver license at the same time." },
+
+  // EMERGENCIES
+  { q:{es:"Cuando un vehículo de emergencia se aproxima con luces y sirenas, usted debe:",en:"When an emergency vehicle approaches with lights/sirens, you must:"}, type:"multiple", options:[{es:"Acelerar para despejar la carretera",en:"Speed up to clear the road"},{es:"Moverse a la DERECHA y detenerse hasta que el vehículo pase",en:"Pull to the RIGHT and stop until the vehicle passes"},{es:"Moverse a la izquierda",en:"Pull to the left"},{es:"Reducir velocidad pero continuar",en:"Slow down but keep moving"}], correctIndex:1, difficulty:"easy", topic:"Emergencias", category:"emergency", expEs:"Ceder el paso, moverse a la DERECHA y detenerse hasta que el vehículo de emergencia haya pasado.", expEn:"Yield the right-of-way, pull to the RIGHT, and stop until the emergency vehicle has passed." },
+  { q:{es:"La Ley de Ceder el Paso (Move Over Law) en Arizona requiere:",en:"Arizona's Move Over Law requires:"}, type:"multiple", options:[{es:"Detenerse completamente para cualquier vehículo de emergencia",en:"Stop completely for any emergency vehicle"},{es:"Cambiar de carril para cualquier vehículo con luces en la orilla; si no es seguro, reducir velocidad",en:"Move over for any vehicle with lights on shoulder; if unsafe, slow down"},{es:"Solo ceder el paso a vehículos policiales",en:"Only yield to police vehicles"},{es:"Solo aplica en autopistas interestatales",en:"Only applies on interstates"}], correctIndex:1, difficulty:"medium", topic:"Emergencias", category:"emergency", expEs:"La Ley de Ceder el Paso aplica a CUALQUIER vehículo con luces en la orilla. Si no es seguro cambiar de carril, reduzca la velocidad.", expEn:"The Move Over Law applies to ANY vehicle with flashing lights on the shoulder. If unsafe to move over, slow down." },
+  { q:{es:"¿A cuántos pies mínimo debe mantenerse detrás de un camión de bomberos en emergencia?",en:"How many feet must you stay behind a fire truck responding to an emergency?"}, type:"multiple", options:[{es:"100 pies",en:"100 feet"},{es:"200 pies",en:"200 feet"},{es:"300 pies",en:"300 feet"},{es:"500 pies",en:"500 feet"}], correctIndex:3, difficulty:"hard", topic:"Emergencias", category:"emergency", expEs:"La ley de Arizona requiere mantenerse al menos 500 pies detrás de un camión de bomberos en emergencia.", expEn:"Arizona law requires maintaining at least 500 feet behind a fire truck responding to an emergency." },
+  { q:{es:"Si su vehículo se descompone en las vías del tren, usted debe:",en:"If your vehicle stalls on railroad tracks, you should:"}, type:"multiple", options:[{es:"Quedarse y llamar por ayuda",en:"Stay and call for help"},{es:"Tratar de reiniciar el motor",en:"Try to restart the engine"},{es:"Salir inmediatamente y alejarse de las vías",en:"Get out immediately and move away from the tracks"},{es:"Encender las luces de emergencia y esperar",en:"Turn on hazard lights and wait"}], correctIndex:2, difficulty:"easy", topic:"Emergencias", category:"emergency", expEs:"Si su vehículo se descompone en las vías, salga INMEDIATAMENTE y aléjese.", expEn:"If your vehicle stalls on railroad tracks, get out IMMEDIATELY and move away." },
+  { q:{es:"Las luces de emergencia deben activarse:",en:"Hazard warning lights should be activated:"}, type:"multiple", options:[{es:"Solo cuando se descompone en una autopista",en:"Only when broken down on a freeway"},{es:"Siempre que su vehículo esté detenido en la vía o en la orilla",en:"Whenever your vehicle is stopped on the roadway or shoulder"},{es:"Solo de noche",en:"Only at night"},{es:"Cuando maneja a menos de 20 mph",en:"When driving below 20 mph"}], correctIndex:1, difficulty:"easy", topic:"Emergencias", category:"emergency", expEs:"Las luces de emergencia deben activarse siempre que su vehículo esté detenido en la vía o en la orilla.", expEn:"Hazard warning lights should be activated whenever your vehicle is stopped on the roadway or shoulder." },
+  { q:{es:"Verdadero o Falso: La Ley de Ceder el Paso solo aplica a vehículos de policía y bomberos.",en:"True or False: The Move Over Law only applies to police and fire vehicles."}, type:"truefalse", options:[{es:"Verdadero",en:"True"},{es:"Falso",en:"False"}], correctIndex:1, difficulty:"medium", topic:"Emergencias", category:"emergency", expEs:"La Ley de Ceder el Paso aplica a CUALQUIER vehículo con luces en la orilla, incluyendo grúas y vehículos de servicio.", expEn:"The Move Over Law applies to ANY vehicle with flashing lights on the shoulder, including tow trucks." },
+
+  // SHARING
+  { q:{es:"Los ciclistas tienen:",en:"Bicyclists have:"}, type:"multiple", options:[{es:"Sin derechos en carreteras sobre 35 mph",en:"No rights on roads over 35 mph"},{es:"Los mismos derechos y responsabilidades que los conductores",en:"The same rights and responsibilities as drivers"},{es:"Derecho de paso sobre todos los vehículos",en:"Right-of-way over all motor vehicles"},{es:"Derechos solo en carriles bici",en:"Rights only on bike lanes"}], correctIndex:1, difficulty:"easy", topic:"Compartir la Vía", category:"sharing", expEs:"Los ciclistas tienen los mismos derechos y responsabilidades que los conductores bajo la ley de Arizona.", expEn:"Bicyclists have the same rights and responsibilities as motor vehicle drivers under Arizona law." },
+  { q:{es:"Al pasar a un ciclista, debe:",en:"When passing a bicyclist, you should:"}, type:"multiple", options:[{es:"Tocar el claxon para alertarle",en:"Honk to alert them"},{es:"Pasar lo más rápido posible",en:"Pass as quickly as possible"},{es:"Dejar al menos 3 pies de espacio y NO tocar el claxon",en:"Allow at least 3 feet clearance and NOT honk"},{es:"Reducir a 15 mph",en:"Slow to 15 mph"}], correctIndex:2, difficulty:"easy", topic:"Compartir la Vía", category:"sharing", expEs:"Debe dejar al menos 3 pies al pasar un ciclista y NO tocar el claxon.", expEn:"Allow at least 3 feet of clearance when passing a bicyclist and do NOT honk." },
+  { q:{es:"Las motocicletas tienen derecho a:",en:"Motorcycles are entitled to:"}, type:"multiple", options:[{es:"Solo la mitad de un carril",en:"Only half a lane"},{es:"Todo el ancho del carril",en:"The full width of the lane"},{es:"Solo la parte derecha del carril",en:"Only the right portion"},{es:"Solo el centro del carril",en:"Only the center"}], correctIndex:1, difficulty:"easy", topic:"Compartir la Vía", category:"sharing", expEs:"Las motocicletas tienen derecho a todo el ancho de su carril.", expEn:"Motorcycles are entitled to the full width of a lane." },
+  { q:{es:"Los vehículos de movimiento lento tienen una velocidad máxima de:",en:"Slow-moving vehicles have a maximum speed of:"}, type:"multiple", options:[{es:"15 mph",en:"15 mph"},{es:"20 mph",en:"20 mph"},{es:"25 mph",en:"25 mph"},{es:"35 mph",en:"35 mph"}], correctIndex:2, difficulty:"medium", topic:"Compartir la Vía", category:"sharing", expEs:"Los vehículos de movimiento lento muestran un triángulo naranja y tienen velocidad máxima de 25 mph.", expEn:"Slow-moving vehicles display an orange triangle and travel at a maximum of 25 mph." },
+  { q:{es:"Verdadero o Falso: Puede compartir un carril lado a lado con una motocicleta.",en:"True or False: You may share a lane side-by-side with a motorcycle."}, type:"truefalse", options:[{es:"Verdadero",en:"True"},{es:"Falso",en:"False"}], correctIndex:1, difficulty:"medium", topic:"Compartir la Vía", category:"sharing", expEs:"Nunca debe invadir el mismo carril que una motocicleta. Tienen derecho a todo el ancho del carril.", expEn:"You must never crowd into the same lane as a motorcycle. They are entitled to the full lane width." },
+
+  // PARKING
+  { q:{es:"Al estacionarse cuesta abajo CON bordillo, las ruedas deben girar:",en:"When parking downhill WITH a curb, turn wheels:"}, type:"multiple", options:[{es:"Hacia afuera del bordillo (izquierda)",en:"Away from curb (left)"},{es:"Hacia el bordillo (derecha) y aplicar el freno de mano",en:"Toward the curb (right) and set parking brake"},{es:"Recto",en:"Straight"},{es:"A la izquierda sin frenar",en:"Left without brake"}], correctIndex:1, difficulty:"medium", topic:"Estacionamiento", category:"parking", expEs:"Cuesta abajo con bordillo: gire las ruedas HACIA el bordillo (derecha) y aplique el freno de mano.", expEn:"Downhill with a curb: turn wheels TOWARD the curb (right) and set the parking brake." },
+  { q:{es:"Al estacionarse cuesta arriba CON bordillo, las ruedas deben girar:",en:"When parking uphill WITH a curb, turn wheels:"}, type:"multiple", options:[{es:"Hacia el bordillo (derecha)",en:"Toward curb (right)"},{es:"Hacia afuera del bordillo (izquierda) hasta que la llanta toque el bordillo",en:"Away from curb (left) until tire touches curb"},{es:"Recto",en:"Straight"},{es:"Hacia la derecha sin frenar",en:"Right without braking"}], correctIndex:1, difficulty:"medium", topic:"Estacionamiento", category:"parking", expEs:"Cuesta arriba con bordillo: gire a la IZQUIERDA y deje rodar el auto hasta que la llanta toque el bordillo.", expEn:"Uphill with a curb: turn wheels LEFT and let the car roll back until the tire contacts the curb." },
+  { q:{es:"Al estacionarse en una cuesta SIN bordillo, las ruedas deben girar:",en:"When parking on a hill with NO curb, turn wheels:"}, type:"multiple", options:[{es:"Hacia el centro de la carretera",en:"Toward road center"},{es:"Recto",en:"Straight"},{es:"Hacia la orilla (derecha)",en:"Toward the shoulder (right)"},{es:"Hacia afuera de la orilla",en:"Away from shoulder"}], correctIndex:2, difficulty:"medium", topic:"Estacionamiento", category:"parking", expEs:"Sin bordillo: gire las ruedas hacia la orilla (derecha) para que si el auto rueda, lo haga fuera de la carretera.", expEn:"With no curb, turn wheels toward the shoulder (right) so if the car rolls, it goes off the road." },
+  { q:{es:"El estacionamiento está prohibido a menos de cuántos pies de un hidrante?",en:"Parking is prohibited within how many feet of a fire hydrant?"}, type:"multiple", options:[{es:"10 pies",en:"10 feet"},{es:"15 pies",en:"15 feet"},{es:"20 pies",en:"20 feet"},{es:"25 pies",en:"25 feet"}], correctIndex:1, difficulty:"medium", topic:"Estacionamiento", category:"parking", expEs:"No puede estacionarse dentro de los 15 pies de un hidrante contra incendios.", expEn:"You may not park within 15 feet of a fire hydrant." },
+  { q:{es:"El estacionamiento está prohibido a menos de cuántos pies de un cruce de ferrocarril?",en:"Parking is prohibited within how many feet of a railroad crossing?"}, type:"multiple", options:[{es:"15 pies",en:"15 feet"},{es:"25 pies",en:"25 feet"},{es:"50 pies",en:"50 feet"},{es:"100 pies",en:"100 feet"}], correctIndex:2, difficulty:"hard", topic:"Estacionamiento", category:"parking", expEs:"El estacionamiento está prohibido dentro de los 50 pies de un cruce de ferrocarril.", expEn:"Parking is prohibited within 50 feet of a railroad crossing." },
+  { q:{es:"Verdadero o Falso: Puede estacionarse en una banqueta si no hay otros espacios.",en:"True or False: You may park on a sidewalk if no other spaces are available."}, type:"truefalse", options:[{es:"Verdadero",en:"True"},{es:"Falso",en:"False"}], correctIndex:1, difficulty:"easy", topic:"Estacionamiento", category:"parking", expEs:"Estacionarse en una banqueta siempre está prohibido.", expEn:"Parking on a sidewalk is always prohibited." },
+  { q:{es:"Verdadero o Falso: Está prohibido estacionarse frente a una entrada de vehículos.",en:"True or False: Parking in front of a driveway is prohibited."}, type:"truefalse", options:[{es:"Verdadero",en:"True"},{es:"Falso",en:"False"}], correctIndex:0, difficulty:"easy", topic:"Estacionamiento", category:"parking", expEs:"Estacionarse frente a una entrada de vehículos está prohibido.", expEn:"Parking in front of a driveway is prohibited." },
+];
+
+// ═══════════════════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════════════════
+let selectedTopic = 'all', selectedMode = 'multiple', selectedCount = 10;
+let currentQ = 0, correct = 0, sessionQuestions = [], answered = false;
+let qLang = 'es'; // current question display language
+let taskState = {}; // taskState[dayIndex][taskIndex] = true/false
+const TOTAL_TASKS = STUDY_PLAN.reduce((s,d) => s + d.tasks.length, 0);
+
+// ═══════════════════════════════════════════════════════════════
+//  TAB SWITCHING
+// ═══════════════════════════════════════════════════════════════
+function showTab(tab) {
+  ['practice','guide','glossary'].forEach(t => {
+    document.getElementById('tab-'+t).style.display = t===tab ? 'block' : 'none';
+  });
+  document.querySelectorAll('.nav-tab').forEach((btn,i) => {
+    btn.classList.toggle('active', ['practice','guide','glossary'][i] === tab);
+  });
+  if (tab === 'glossary') renderGlossary('');
+  if (tab === 'guide') renderDayCards();
+}
+
+function toggleChapter(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+function goToPractice(topic) {
+  // Set the topic filter and switch to practice tab
+  selectedTopic = topic;
+  document.querySelectorAll('#topicGrid .topic-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.topic === topic);
+  });
+  showTab('practice');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  GLOSSARY
+// ═══════════════════════════════════════════════════════════════
+function renderGlossary(filter) {
+  const q = filter.toLowerCase();
+  const items = q ? GLOSSARY.filter(g => g.es.toLowerCase().includes(q) || g.en.toLowerCase().includes(q) || g.note.toLowerCase().includes(q)) : GLOSSARY;
+  document.getElementById('glossaryGrid').innerHTML = items.map(g => `
+    <div class="glos-item">
+      <div class="glos-es">🇲🇽 ${g.es}</div>
+      <div><div class="glos-en">🇺🇸 ${g.en}</div><div class="glos-note">${g.note}</div></div>
+    </div>`).join('');
+}
+function filterGlossary(val) { renderGlossary(val); }
+
+// ═══════════════════════════════════════════════════════════════
+//  STUDY PLAN
+// ═══════════════════════════════════════════════════════════════
+function renderDayCards() {
+  const container = document.getElementById('dayCards');
+  container.innerHTML = STUDY_PLAN.map((day, di) => {
+    const tasksHTML = day.tasks.map((task, ti) => {
+      const done = taskState[di] && taskState[di][ti];
+      return `<div class="task ${done ? 'done-task' : ''}" id="task-${di}-${ti}">
+        <div class="task-check ${done ? 'done' : ''}" onclick="toggleTask(${di},${ti})"></div>
+        <div class="task-content">
+          <div class="task-es">${task.es}</div>
+          <div class="task-en">${task.en}</div>
+          <span class="time-badge">⏱ ${task.time}</span>
+        </div>
+      </div>`;
+    }).join('');
+
+    const termsHTML = day.terms.map(t => `<div class="term-chip">${t.es} <span>· ${t.en}</span></div>`).join('');
+
+    return `<div class="day-card" id="daycard-${di}">
+      <div class="day-header" onclick="toggleDay(${di})">
+        <div class="day-badge" style="background:${day.color}">${day.emoji}</div>
+        <div class="day-header-text">
+          <div class="day-title-es">Día ${day.day}: ${day.titleEs}</div>
+          <div class="day-title-en">Day ${day.day}: ${day.titleEn}</div>
+        </div>
+        <div class="day-chevron">▾</div>
+      </div>
+      <div class="day-body">
+        <div class="day-goal">
+          <div class="day-goal-label">Objetivo del día · Day goal</div>
+          <div class="day-goal-es">${day.goalEs}</div>
+          <div class="day-goal-en">${day.goalEn}</div>
+        </div>
+        <div class="task-list">${tasksHTML}</div>
+        <div class="day-key-terms">
+          <div class="key-terms-label">Términos clave · Key terms</div>
+          <div class="terms-grid">${termsHTML}</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  updatePlanProgress();
+}
+
+function toggleDay(di) {
+  const card = document.getElementById('daycard-' + di);
+  card.classList.toggle('open');
+}
+
+function toggleTask(di, ti) {
+  if (!taskState[di]) taskState[di] = {};
+  taskState[di][ti] = !taskState[di][ti];
+  // update task visuals
+  const taskEl = document.getElementById(`task-${di}-${ti}`);
+  const done = taskState[di][ti];
+  taskEl.classList.toggle('done-task', done);
+  taskEl.querySelector('.task-check').classList.toggle('done', done);
+  updatePlanProgress();
+}
+
+function updatePlanProgress() {
+  let completed = 0;
+  STUDY_PLAN.forEach((day, di) => {
+    day.tasks.forEach((_, ti) => { if (taskState[di] && taskState[di][ti]) completed++; });
+  });
+  const pct = Math.round((completed / TOTAL_TASKS) * 100);
+  document.getElementById('planProgressBar').style.width = pct + '%';
+  document.getElementById('planProgressCount').textContent = `${completed} de ${TOTAL_TASKS} tareas completadas · ${completed} of ${TOTAL_TASKS} tasks completed`;
+  if (completed === 0) {
+    document.getElementById('planProgressText').textContent = 'Completa tareas para ver tu progreso. · Complete tasks to see your progress.';
+  } else if (pct < 50) {
+    document.getElementById('planProgressText').textContent = '¡Buen comienzo! Sigue así. · Good start! Keep going.';
+  } else if (pct < 100) {
+    document.getElementById('planProgressText').textContent = '¡Vas muy bien! Ya casi terminas. · You\'re doing great! Almost done.';
+  } else {
+    document.getElementById('planProgressText').textContent = '¡Plan completado! Estás listo para el examen. · Plan complete! You\'re ready for the exam.';
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  TOPIC / MODE BUTTONS
+// ═══════════════════════════════════════════════════════════════
+document.querySelectorAll('#topicGrid .topic-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#topicGrid .topic-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active'); selectedTopic = btn.dataset.topic; updateBankInfo();
+  });
+});
+document.querySelectorAll('#modeRow .mode-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#modeRow .mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active'); selectedMode = btn.dataset.mode; updateBankInfo();
+  });
+});
+document.querySelectorAll('#countRow .mode-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#countRow .mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active'); selectedCount = parseInt(btn.dataset.count);
+  });
+});
+function updateBankInfo() {
+  let pool = selectedTopic === 'all' ? QUESTION_BANK : QUESTION_BANK.filter(q => q.category === selectedTopic);
+  if (selectedMode !== 'mixed') pool = pool.filter(q => q.type === selectedMode);
+  document.getElementById('bankInfo').textContent = `📚 ${pool.length} preguntas disponibles · ${pool.length} questions available`;
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  SHUFFLE
+// ═══════════════════════════════════════════════════════════════
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  START SESSION
+// ═══════════════════════════════════════════════════════════════
+function startSession() {
+  let pool = selectedTopic === 'all' ? QUESTION_BANK : QUESTION_BANK.filter(q => q.category === selectedTopic);
+  if (selectedMode !== 'mixed') pool = pool.filter(q => q.type === selectedMode);
+  if (!pool.length) { alert('No hay preguntas disponibles. / No questions available.'); return; }
+  sessionQuestions = shuffle(pool).slice(0, Math.min(selectedCount, pool.length));
+  currentQ = 0; correct = 0; answered = false; qLang = 'es';
+  document.getElementById('setupScreen').style.display = 'none';
+  document.getElementById('quizScreen').style.display = 'block';
+  document.getElementById('scorePill').style.display = 'block';
+  updateScore(); renderQuestion();
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  RENDER QUESTION
+// ═══════════════════════════════════════════════════════════════
+function renderQuestion() {
+  const q = sessionQuestions[currentQ];
+  const qNum = currentQ + 1, total = sessionQuestions.length;
+  document.getElementById('progressFill').style.width = `${(currentQ / total) * 100}%`;
+  const diffLabel = { easy:'Fácil · Easy', medium:'Medio · Medium', hard:'Difícil · Hard' };
+  const L = ['A','B','C','D'];
+
+  let optionsHTML = '';
+  if (q.type === 'truefalse') {
+    optionsHTML = `<div class="tf-row">${q.options.map((opt,i) => `
+      <button class="tf-btn" onclick="selectAnswer(${i})" data-idx="${i}">
+        <span class="opt-main">${opt[qLang]}</span>
+      </button>`).join('')}</div>`;
+  } else {
+    optionsHTML = `<div class="options-list">${q.options.map((opt,i) => `
+      <button class="option-btn" onclick="selectAnswer(${i})" data-idx="${i}">
+        <div class="option-inner">
+          <span class="option-letter">${L[i]}</span>
+          <span class="option-text">${opt[qLang]}</span>
+        </div>
+      </button>`).join('')}</div>`;
+  }
+
+  document.getElementById('questionArea').innerHTML = `
+    <div class="question-card">
+      <div class="q-meta">
+        <span class="q-tag">${q.topic}</span>
+        <span class="q-num">P${qNum} / ${total}</span>
+        <span class="q-diff ${q.difficulty}">${diffLabel[q.difficulty]}</span>
+      </div>
+      <div class="q-lang-toggle">
+        <button class="q-lang-btn ${qLang==='es'?'active':''}" onclick="switchQLang('es')">🇲🇽 ES</button>
+        <button class="q-lang-btn ${qLang==='en'?'active':''}" onclick="switchQLang('en')">🇺🇸 EN</button>
+      </div>
+      <div class="question-text" id="qText">${q.q[qLang]}</div>
+      ${optionsHTML}
+      <div id="explanation" style="display:none" class="explanation"></div>
+    </div>
+    <button class="next-btn" id="nextBtn" style="display:none" onclick="nextQuestion()">
+      ${qNum < total ? 'Siguiente Pregunta · Next →' : 'Ver Resultados · See Results →'}
+    </button>`;
+}
+
+function switchQLang(lang) {
+  qLang = lang;
+  if (answered) return; // don't re-render if answered, just update text
+  const q = sessionQuestions[currentQ];
+  document.getElementById('qText').textContent = q.q[lang];
+  document.querySelectorAll('.option-text').forEach((el, i) => { if (q.options[i]) el.textContent = q.options[i][lang]; });
+  document.querySelectorAll('.tf-btn .opt-main').forEach((el, i) => { if (q.options[i]) el.textContent = q.options[i][lang]; });
+  document.querySelectorAll('.q-lang-btn').forEach(b => b.classList.toggle('active', b.textContent.includes(lang.toUpperCase())));
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  SELECT ANSWER
+// ═══════════════════════════════════════════════════════════════
+function selectAnswer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = sessionQuestions[currentQ];
+  const isCorrect = idx === q.correctIndex;
+  if (isCorrect) correct++;
+  updateScore();
+  document.querySelectorAll('.option-btn, .tf-btn').forEach(btn => {
+    btn.disabled = true;
+    const i = parseInt(btn.dataset.idx);
+    if (i === q.correctIndex) btn.classList.add('correct');
+    else if (i === idx && !isCorrect) btn.classList.add('wrong');
+  });
+  const expDiv = document.getElementById('explanation');
+  const resultEs = isCorrect ? '¡Correcto! 🎉' : 'Incorrecto ✗';
+  const resultEn = isCorrect ? 'Correct!' : 'Incorrect.';
+  expDiv.innerHTML = `
+    <div class="exp-result ${isCorrect?'correct-r':'wrong-r'}">${resultEs} <span style="font-size:13px;font-weight:400;color:var(--muted)">${resultEn}</span></div>
+    <div class="exp-text" style="margin-bottom:6px">${q.expEs}</div>
+    <div class="exp-text" style="font-style:italic;color:var(--muted);font-size:13px">${q.expEn}</div>`;
+  expDiv.style.display = 'block';
+  document.getElementById('nextBtn').style.display = 'block';
+}
+
+function nextQuestion() {
+  currentQ++; answered = false;
+  if (currentQ >= sessionQuestions.length) showResults();
+  else renderQuestion();
+}
+
+function updateScore() {
+  const shown = Math.min(currentQ + (answered ? 1 : 0), sessionQuestions.length);
+  document.getElementById('scorePill').textContent = `${correct}/${shown}`;
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  RESULTS
+// ═══════════════════════════════════════════════════════════════
+function showResults() {
+  document.getElementById('quizScreen').style.display = 'none';
+  document.getElementById('resultsScreen').style.display = 'block';
+  document.getElementById('progressFill').style.width = '100%';
+  const total = sessionQuestions.length;
+  const pct = Math.round((correct / total) * 100);
+  const gradeEs = pct >= 90 ? '¡Excelente!' : pct >= 80 ? '¡Aprobado!' : pct >= 60 ? 'Sigue Estudiando' : 'Necesitas Practicar Más';
+  const gradeEn = pct >= 90 ? 'Excellent!' : pct >= 80 ? 'Passed!' : pct >= 60 ? 'Keep Studying' : 'Needs More Practice';
+  const gradeClass = pct >= 90 ? 'pass' : pct >= 80 ? 'ok' : 'fail';
+  const passed = pct >= 80;
+  document.getElementById('resultsCard').innerHTML = `
+    <div class="results-grade ${gradeClass}">${gradeEs} · ${gradeEn}</div>
+    <div class="results-pct">${pct}%</div>
+    <div class="results-sub">${correct} correctas de ${total} · ${correct} correct out of ${total}</div>
+    <div class="results-stats">
+      <div class="stat-box"><div class="stat-val">${correct}</div><div class="stat-key">Correctas</div></div>
+      <div class="stat-box"><div class="stat-val">${total-correct}</div><div class="stat-key">Errores</div></div>
+      <div class="stat-box"><div class="stat-val">${pct}%</div><div class="stat-key">Puntaje</div></div>
+    </div>
+    <div class="results-msg">
+      ${passed
+        ? '<strong>🎉 ¡Buen trabajo! Tienes un sólido conocimiento de las leyes de manejo.</strong><br><span style="color:var(--muted);font-style:italic">Great job! You have a solid understanding of Arizona driving laws.</span>'
+        : '<strong>📖 Repasa las secciones donde tuviste errores. ¡Tú puedes lograrlo!</strong><br><span style="color:var(--muted);font-style:italic">Review the sections where you made mistakes. You can do it!</span>'}
+      <br><br><span style="font-size:12px;color:var(--muted)">Necesitas 80% para aprobar el examen real · You need 80% to pass the real exam</span>
+    </div>
+    <div class="results-btns">
+      <button class="r-btn r-btn-primary" onclick="retrySession()">Intentar de Nuevo · Try Again</button>
+      <button class="r-btn r-btn-secondary" onclick="goHome()">Cambiar Tema · Change Topic</button>
+    </div>`;
+}
+
+function retrySession() {
+  document.getElementById('resultsScreen').style.display = 'none';
+  currentQ = 0; correct = 0; answered = false;
+  sessionQuestions = shuffle(sessionQuestions);
+  document.getElementById('quizScreen').style.display = 'block';
+  updateScore(); renderQuestion();
+}
+
+function goHome() {
+  document.getElementById('resultsScreen').style.display = 'none';
+  document.getElementById('quizScreen').style.display = 'none';
+  document.getElementById('setupScreen').style.display = 'block';
+  document.getElementById('scorePill').style.display = 'none';
+  document.getElementById('progressFill').style.width = '0%';
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  AUTH & USER MANAGEMENT
+// ═══════════════════════════════════════════════════════════════
+
+const ADMIN_USER = { username: 'admin test', password: '1234', role: 'admin' };
+
+function getUsers() {
+  try { return JSON.parse(localStorage.getItem('az_users') || '[]'); } catch { return []; }
+}
+function saveUsers(users) {
+  localStorage.setItem('az_users', JSON.stringify(users));
+}
+
+function doLogin() {
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  const err = document.getElementById('loginError');
+  err.style.display = 'none';
+
+  // Check admin
+  if (u === ADMIN_USER.username && p === ADMIN_USER.password) {
+    showAdmin();
+    return;
+  }
+  // Check stored users
+  const users = getUsers();
+  const match = users.find(x => x.username === u && x.password === p);
+  if (match) {
+    if (match.role === 'admin') { showAdmin(); return; }
+    showApp();
+    return;
+  }
+  err.style.display = 'block';
+  document.getElementById('loginPass').value = '';
+}
+
+function showApp() {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('adminScreen').style.display = 'none';
+  document.getElementById('appScreen').style.display = 'block';
+}
+
+function showAdmin() {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('appScreen').style.display = 'none';
+  document.getElementById('adminScreen').style.display = 'block';
+  renderUserList();
+  renderGuiaEditor();
+  renderGlosarioEditor();
+}
+
+function doLogout() {
+  document.getElementById('adminScreen').style.display = 'none';
+  document.getElementById('appScreen').style.display = 'none';
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('loginUser').value = '';
+  document.getElementById('loginPass').value = '';
+  document.getElementById('loginError').style.display = 'none';
+}
+
+// ── USER MANAGEMENT ──
+function renderUserList() {
+  const users = getUsers();
+  const all = [{ ...ADMIN_USER, locked: true }, ...users];
+  document.getElementById('userList').innerHTML = all.length === 0
+    ? '<p style="color:var(--muted);font-size:14px">No hay usuarios registrados. · No registered users.</p>'
+    : all.map((u, i) => `
+      <div class="user-row">
+        <span class="u-name">${u.username}</span>
+        <span class="u-role ${u.role}">${u.role === 'admin' ? 'Admin' : 'Usuario'}</span>
+        ${u.locked ? '<span style="font-size:12px;color:var(--muted)">🔒 Protegido</span>' : `<button class="adm-btn adm-btn-danger" onclick="deleteUser(${i-1})" style="padding:6px 12px;font-size:12px">🗑 Eliminar</button>`}
+      </div>`).join('');
+}
+
+function addUser() {
+  const u = document.getElementById('newUsername').value.trim();
+  const p = document.getElementById('newPassword').value;
+  const r = document.getElementById('newRole').value;
+  if (!u || !p) { showToast('⚠️ Completa usuario y contraseña'); return; }
+  if (u === ADMIN_USER.username) { showToast('⚠️ Ese nombre de usuario ya existe'); return; }
+  const users = getUsers();
+  if (users.find(x => x.username === u)) { showToast('⚠️ Ese usuario ya existe'); return; }
+  users.push({ username: u, password: p, role: r });
+  saveUsers(users);
+  document.getElementById('newUsername').value = '';
+  document.getElementById('newPassword').value = '';
+  renderUserList();
+  showToast('✓ Usuario agregado');
+}
+
+function deleteUser(idx) {
+  const users = getUsers();
+  users.splice(idx, 1);
+  saveUsers(users);
+  renderUserList();
+  showToast('✓ Usuario eliminado');
+}
+
+// ── GUIA EDITOR ──
+const GUIA_CHAPTERS = [
+  { id:'signs',     emoji:'🚦', titleEs:'Señales, Semáforos y Marcas',        titleEn:'Signs, Signals & Road Markings' },
+  { id:'rules',     emoji:'📋', titleEs:'Reglas de Tránsito y Velocidades',   titleEn:'Traffic Rules & Speed Limits' },
+  { id:'safety',    emoji:'🛡️', titleEs:'Manejo Seguro y Dispositivos Móviles',titleEn:'Safe Driving & Mobile Devices' },
+  { id:'emergency', emoji:'🚨', titleEs:'Emergencias y Vehículos de Emergencia',titleEn:'Emergencies & Emergency Vehicles' },
+  { id:'sharing',   emoji:'🚲', titleEs:'Compartir la Vía',                    titleEn:'Sharing the Road' },
+  { id:'parking',   emoji:'🅿️', titleEs:'Estacionamiento',                    titleEn:'Parking' },
+  { id:'license',   emoji:'🪪', titleEs:'Licencias, Seguros y Requisitos',     titleEn:'Licenses, Insurance & Legal Requirements' },
+];
+
+function getGuiaEdits() {
+  try { return JSON.parse(localStorage.getItem('az_guia_edits') || '{}'); } catch { return {}; }
+}
+function saveGuiaEditsData(data) { localStorage.setItem('az_guia_edits', JSON.stringify(data)); }
+
+function renderGuiaEditor() {
+  const edits = getGuiaEdits();
+  document.getElementById('guiaEditorList').innerHTML = GUIA_CHAPTERS.map(ch => `
+    <div class="content-item" id="gedit-${ch.id}">
+      <div class="content-item-header" onclick="toggleContentItem('gedit-${ch.id}')">
+        <span style="font-size:18px">${ch.emoji}</span>
+        <span class="content-item-title">${ch.titleEs}</span>
+        <span style="font-size:13px;color:var(--muted);font-style:italic">${ch.titleEn}</span>
+        <span style="color:var(--muted)">▾</span>
+      </div>
+      <div class="content-item-body">
+        <label>Nota introductoria adicional (Español) · Additional intro note (Spanish)</label>
+        <textarea class="edit-area" id="ge-es-${ch.id}" placeholder="Escribe una nota adicional para este capítulo en español...">${edits[ch.id]?.noteEs || ''}</textarea>
+        <label>Additional intro note (English)</label>
+        <textarea class="edit-area" id="ge-en-${ch.id}" placeholder="Write an additional note for this chapter in English...">${edits[ch.id]?.noteEn || ''}</textarea>
+      </div>
+    </div>`).join('');
+}
+
+function saveGuiaEdits() {
+  const edits = {};
+  GUIA_CHAPTERS.forEach(ch => {
+    const es = document.getElementById(`ge-es-${ch.id}`)?.value.trim();
+    const en = document.getElementById(`ge-en-${ch.id}`)?.value.trim();
+    if (es || en) edits[ch.id] = { noteEs: es, noteEn: en };
+  });
+  saveGuiaEditsData(edits);
+  showToast('✓ Guía guardada · Guide saved');
+}
+
+// ── GLOSARIO EDITOR ──
+function getGlosarioEdits() {
+  try {
+    const stored = localStorage.getItem('az_glosario_edits');
+    return stored ? JSON.parse(stored) : null;
+  } catch { return null; }
+}
+function saveGlosarioEditsData(data) { localStorage.setItem('az_glosario_edits', JSON.stringify(data)); }
+
+function getActiveGlossary() {
+  return getGlosarioEdits() || GLOSSARY;
+}
+
+function renderGlosarioEditor() {
+  const terms = getActiveGlossary();
+  document.getElementById('glosarioEditorList').innerHTML = terms.map((t, i) => `
+    <div class="content-item" id="gtedit-${i}">
+      <div class="content-item-header" onclick="toggleContentItem('gtedit-${i}')">
+        <span class="content-item-title" style="color:var(--red)">${t.es}</span>
+        <span style="font-size:13px;color:var(--muted);font-style:italic;flex:1">${t.en}</span>
+        <button class="adm-btn adm-btn-danger" onclick="event.stopPropagation();deleteTerm(${i})" style="padding:4px 10px;font-size:12px">🗑</button>
+        <span style="color:var(--muted)">▾</span>
+      </div>
+      <div class="content-item-body">
+        <label>Español</label>
+        <input type="text" class="edit-area" style="min-height:auto;resize:none" id="gt-es-${i}" value="${t.es.replace(/"/g,'&quot;')}">
+        <label>English</label>
+        <input type="text" class="edit-area" style="min-height:auto;resize:none" id="gt-en-${i}" value="${t.en.replace(/"/g,'&quot;')}">
+        <label>Nota · Note</label>
+        <input type="text" class="edit-area" style="min-height:auto;resize:none" id="gt-note-${i}" value="${t.note.replace(/"/g,'&quot;')}">
+      </div>
+    </div>`).join('');
+}
+
+function deleteTerm(idx) {
+  const terms = getActiveGlossary().filter((_, i) => i !== idx);
+  saveGlosarioEditsData(terms);
+  renderGlosarioEditor();
+  showToast('✓ Término eliminado');
+}
+
+function addGlosarioTerm() {
+  const es = document.getElementById('newTermEs').value.trim();
+  const en = document.getElementById('newTermEn').value.trim();
+  const note = document.getElementById('newTermNote').value.trim();
+  if (!es || !en) { showToast('⚠️ Completa español e inglés'); return; }
+  const terms = getActiveGlossary();
+  terms.push({ es, en, note: note || '—' });
+  saveGlosarioEditsData(terms);
+  document.getElementById('newTermEs').value = '';
+  document.getElementById('newTermEn').value = '';
+  document.getElementById('newTermNote').value = '';
+  renderGlosarioEditor();
+  showToast('✓ Término agregado');
+}
+
+function saveGlosarioEdits() {
+  const terms = getActiveGlossary();
+  const saved = terms.map((_, i) => ({
+    es: document.getElementById(`gt-es-${i}`)?.value.trim() || _.es,
+    en: document.getElementById(`gt-en-${i}`)?.value.trim() || _.en,
+    note: document.getElementById(`gt-note-${i}`)?.value.trim() || _.note,
+  }));
+  saveGlosarioEditsData(saved);
+  showToast('✓ Glosario guardado · Glossary saved');
+}
+
+// ── ADMIN TAB SWITCHING ──
+function showAdminTab(tab) {
+  document.querySelectorAll('.admin-tab').forEach((btn,i) => {
+    btn.classList.toggle('active', ['users','guia','glosario'][i] === tab);
+  });
+  document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('adm-'+tab).classList.add('active');
+}
+
+function toggleContentItem(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('admToast');
+  t.textContent = msg;
+  t.style.opacity = '1';
+  setTimeout(() => t.style.opacity = '0', 2500);
+}
+
+// ── PATCH GLOSSARY TO USE EDITABLE VERSION ──
+const _origRenderGlossary = renderGlossary;
+renderGlossary = function(filter) {
+  const activeGlossary = getActiveGlossary();
+  const q = filter.toLowerCase();
+  const items = q ? activeGlossary.filter(g => g.es.toLowerCase().includes(q) || g.en.toLowerCase().includes(q) || (g.note||'').toLowerCase().includes(q)) : activeGlossary;
+  document.getElementById('glossaryGrid').innerHTML = items.map(g => `
+    <div class="glos-item">
+      <div class="glos-es">🇲🇽 ${g.es}</div>
+      <div><div class="glos-en">🇺🇸 ${g.en}</div><div class="glos-note">${g.note}</div></div>
+    </div>`).join('');
+};
+
+// ── PATCH GUIDE CHAPTERS TO SHOW ADMIN NOTES ──
+function injectGuiaNotes() {
+  const edits = getGuiaEdits();
+  GUIA_CHAPTERS.forEach(ch => {
+    if (!edits[ch.id]) return;
+    const body = document.getElementById('ch-' + ch.id)?.querySelector('.chapter-body');
+    if (!body) return;
+    const existing = body.querySelector('.admin-note-inject');
+    if (existing) existing.remove();
+    if (edits[ch.id].noteEs || edits[ch.id].noteEn) {
+      const note = document.createElement('div');
+      note.className = 'admin-note-inject tip-box';
+      note.style.marginBottom = '18px';
+      note.innerHTML = `<div class="tip-label">📌 Nota adicional · Additional Note</div>
+        ${edits[ch.id].noteEs ? `<div class="tip-es">${edits[ch.id].noteEs}</div>` : ''}
+        ${edits[ch.id].noteEn ? `<div class="tip-en">${edits[ch.id].noteEn}</div>` : ''}`;
+      body.insertBefore(note, body.firstChild);
+    }
+  });
+}
+
+// ── INIT ── show login on load
+window.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('appScreen').style.display = 'none';
+  document.getElementById('adminScreen').style.display = 'none';
+});
+
+// Patch showTab to inject guide notes when guide tab opens
+const _origShowTab = showTab;
+showTab = function(tab) {
+  _origShowTab(tab);
+  if (tab === 'guide') {
+    setTimeout(injectGuiaNotes, 100);
+  }
+};
+</script>
+</body>
+</html>
